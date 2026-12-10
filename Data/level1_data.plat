@@ -93,8 +93,13 @@ wait(  30); setFishFire("enabled": true);
 //-c ################################### │ TEST │ ################################### //
 
 
+//wait(   0); forceTile("layer": 1, "tile": 99);
+wait(  50); spawnEntity("entity": "enemyt_satelitedish", "x": 700, "y":  450);
+
+
+
 // MEGA SPINNER
-wait( 100); spawnEntity("entity": "enemy_megaspinner","x": -200, "y":  400);
+//wait( 100); spawnEntity("entity": "enemy_megaspinner","x": -200, "y":  400);
 
 
 

@@ -3652,6 +3652,29 @@
     ]
   },
   {
+    "name": "enemyt_satelitedish",
+    "sprite": "Sprites/Enemies/dishes",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemyt_satelitedish"
+    },
+    "explosionEntity": "explosionMedium",
+    "explosionX": 0,
+    "explosionY": 0,
+    "mainDebrisEntity": "debris_grey_1",
+    "secondaryDebrisEntity": "debris_grey_2",
+    "isEnemy": true,
+    "isBuilding": true,
+    "maxHitPoints": 80,
+    "highlightPoints": true,
+    "points": 250,
+    "primaryTargetValue": 1
+  },
+
+  
+
+
+  {
     "name": "enemy2_bomber",
     "sprite": "Sprites/Enemies/bomber",
     "behaviour": "Lua",
