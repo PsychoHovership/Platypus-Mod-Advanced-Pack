@@ -39,28 +39,31 @@ function OnTick()
         if smokeTrailEntity ~= "" then
             local smokeArgs = NewJSONObject()
             smokeArgs.AddFieldFloat("mx", 2)
-            smokeArgs.AddFieldInt("layer", 1)
-            smokeArgs.AddFieldInt("sortOrder", self.sortingGroup.GetSortingOrder() - 1)
+            smokeArgs.AddFieldInt(  "layer", 1)
+            smokeArgs.AddFieldInt(  "sortOrder", self.sortingGroup.GetSortingOrder() - 1)
             SpawnEntityWorld(smokeTrailEntity, { x = self.worldPosition.x + smokeTrailPosX, y = self.worldPosition.y + smokeTrailPosY }, smokeArgs)
         end
     end
 
     if CanFire() then
+
         firePattern.Tick()
         if firePattern.CanFire() then
+
             firePattern.MarkFired()
             local missileArgs1 = NewJSONObject()
             local missileArgs2 = NewJSONObject()
-            missileArgs1.AddFieldInt("homingDelay", 30)
+            missileArgs1.AddFieldInt("homingDelay",   30)
             missileArgs1.AddFieldInt("currentAngle", -40)
             missileArgs1.AddFieldInt("var5", math.random(0, 360))
-            missileArgs2.AddFieldInt("homingDelay", 30)
-            missileArgs2.AddFieldInt("currentAngle", 40)
+            missileArgs2.AddFieldInt("homingDelay",   30)
+            missileArgs2.AddFieldInt("currentAngle",  40)
             missileArgs2.AddFieldInt("var5", math.random(0, 360))
-            SpawnEntityWorld("homingMissile", { x = self.worldPosition.x + topMissileOffX + mx * 5, y = self.worldPosition.y + topMissileOffY}, missileArgs1)
+            SpawnEntityWorld("homingMissile", { x = self.worldPosition.x + topMissileOffX +    mx * 5, y = self.worldPosition.y + topMissileOffY},    missileArgs1)
             SpawnEntityWorld("homingMissile", { x = self.worldPosition.x + bottomMissileOffX + mx * 5, y = self.worldPosition.y + bottomMissileOffY}, missileArgs2)
             if fireSFX ~= "" then PlaySound(fireSFX) end
         end
+        
     end
 
     local lastFrame = self.animator.currentFrame

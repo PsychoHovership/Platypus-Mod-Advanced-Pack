@@ -3356,6 +3356,144 @@
     ]
   },
   {
+    "name": "enemy_megaspinner",
+    "sprite": "Sprites/Enemies/midboss",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_megaspinner",
+      "acceleration": 0.1,
+      "focus_acceleration": 0.1,
+      "movement_threshold": 4
+    },
+    "explosionEntity": "explosionBig",
+    "explosionX": -5,
+    "explosionY": -20,
+    "mainDebrisEntity": "debris_red_1",
+    "secondaryDebrisEntity": "debris_red_2",
+    "isEnemy": true,
+    "nudgeOnHit": true,
+    "shieldPenetrating": true,
+    "turrets": [
+      {
+        "turretEntity": "midbossTurretSpinner",
+        "turretX": 20,
+        "turretY": -50
+      },
+      {
+        "turretEntity": "midbossTurretSpinner2",
+        "turretX": 20,
+        "turretY": 50
+      }
+    ],
+    "sortOrder": 2000,
+    "maxHitPoints": 3000,
+    "highlightPoints": true,
+    "points": 5000,
+    "primaryTargetValue": 5,
+    "damageEffects": [
+      {
+        "frame": 4,
+        "shards": [
+          {
+            "entity": "debris_red_1",
+            "x": -15,
+            "y": 85,
+            "mx": -2,
+            "my": -5,
+            "frame": 9,
+            "type": 1
+          },
+          {
+            "entity": "debris_red_2",
+            "x": 30,
+            "y": 85,
+            "mx": 2,
+            "my": -7,
+            "frame": 9,
+            "type": 1
+          }
+        ]
+        },
+          {
+            "frame": 5,
+            "shards": [
+              {
+                "entity": "debris_red_1",
+                "x": -50,
+                "y": -80,
+                "mx": -2,
+                "my": -4,
+                "frame": 9,
+                "type": 1
+              },
+              {
+                "entity": "debris_red_2",
+                "x": 100,
+                "y": -20,
+                "mx": 4,
+                "my": -2,
+                "frame": 9,
+                "type": 1
+              },
+              {
+                "entity": "debris_black_1",
+                "x": -150,
+                "y": 100,
+                "mx": -5,
+                "my": -2,
+                "frame": 9,
+                "type": 2
+              },
+              {
+                "entity": "debris_black_1",
+                "x": -150,
+                "y": 60,
+                "mx": -3,
+                "my": -4,
+                "frame": 9,
+                "type": 1
+              },
+              {
+                "entity": "debris_black_2",
+                "x": -150,
+                "y": 20,
+                "mx": -4,
+                "my": -2,
+                "frame": 9,
+                "type": 2
+              },
+              {
+                "entity": "debris_black_2",
+                "x": -150,
+                "y": -20,
+                "mx": -3,
+                "my": -1,
+                "frame": 9,
+                "type": 1
+              },
+              {
+                "entity": "debris_black_1",
+                "x": -150,
+                "y": -60,
+                "mx": -2,
+                "my": 0,
+                "frame": 9,
+                "type": 2
+              },
+              {
+                "entity": "debris_black_2",
+                "x": -150,
+                "y": -100,
+                "mx": -1,
+                "my": 0,
+                "frame": 9,
+                "type": 1
+              }
+            ]
+        }
+    ]
+  },
+  {
     "name": "enemy_minelayer",
     "sprite": "Sprites/Enemies/mine layer",
     "behaviour": "Lua",
