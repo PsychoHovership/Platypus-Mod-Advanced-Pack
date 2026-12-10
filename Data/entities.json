@@ -3361,9 +3361,28 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "enemy_megaspinner",
-      "acceleration": 0.1,
-      "focus_acceleration": 0.1,
-      "movement_threshold": 4
+      "fruitSets": [3, 4, 5],
+      "baseAcceleration": 0.1,
+      "focusAcceleration": 0.1,
+      "movementThreshold": 4,
+      "hangtime": 4000,
+      "topMissileOffX": 130,
+      "topMissileOffY": 216,
+      "bottomMissileOffX": 130,
+      "bottomMissileOffY": -76,
+      "fireSFX": "s_woosh",
+      "firstShotDelay": [60, 60, 80, 80, 80],
+      "firePattern": {
+        "veryEasy": [ 20, 180 ],
+        "easy": [ 20, 180 ],
+        "normal": [ 200 ],
+        "hard": [ 200 ],
+        "nasty": [ 200 ]
+      },
+      "smokeTrailEntity": "smokeRing2",
+      "smokeTrailPosX": -130,
+      "smokeTrailPosY": 0,
+      "smokeTrailSpacing": 60
     },
     "explosionEntity": "explosionBig",
     "explosionX": -5,
