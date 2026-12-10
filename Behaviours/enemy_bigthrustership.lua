@@ -26,12 +26,16 @@ local smokeTrailEntity
 local smokeTrailPosX
 local smokeTrailPosY
 local fruitSets = {}
+local fruitOffX
+local fruitOffY
 
 function OnInitialise()
     if self.customBehaviourData.HasField("fruitSets") then
         local f = self.customBehaviourData.GetFieldIntArray("fruitSets")
         for i = 1, #f do fruitSets[i] = f[i] or 0 end
     else fruitSets = nil end
+	fruitOffX = self.customBehaviourData.GetFieldFloat("fruitOffX", 0)
+	fruitOffY = self.customBehaviourData.GetFieldFloat("fruitOffY", 0)
 
     mx = self.commandArgs.GetFieldFloat("mx", 5)
     my = self.commandArgs.GetFieldFloat("my", 0)
@@ -143,27 +147,33 @@ function OnTick()
     end
 end
 
+function OnKill()
+    if fruitSets ~= nil then
+        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x + fruitOffX, self.worldPosition.y + fruitOffY, fruitSets[i]) end
+    end
+	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y - 50 })
+	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y - 50 })
+	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y + 50 })
+	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y + 50 })
+    if self.customBehaviourData.HasField("shipShardsData") then
+        local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
+        self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
+    end
+    if self.customBehaviourData.HasField("shipDebrisData") then
+        local d = self.customBehaviourData.GetFieldFloatArray("shipDebrisData")
+        self.SpawnShipDebris(d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
+    end
+end
+
+function CanFire()
+    if self.position.x > 50 then return self.position.y < 650 end
+    return false
+end
+
 function HasCollision()
     return true
 end
 
 function ShouldKillPlayerOnTouch()
     return self.lifetime > 140
-end
-
-function OnKill()
-    if fruitSets ~= nil then
-        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x - 50, self.worldPosition.y - 100, fruitSets[i]) end
-    end
-	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y - 50 })
-	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y - 50 })
-	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y + 50 })
-	SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y + 50 })
-	self.SpawnShipShards(160, -14, 7, -22, 4, 0, 40, 2, 5, 2, 5)
-    self.SpawnShipDebris(40, -24, 15, -44, 9, 0, 40, 2, 5, 2, 5)
-end
-
-function CanFire()
-    if self.position.x > 50 then return self.position.y < 650 end
-    return false
 end

@@ -1,102 +1,144 @@
-local mx = 0.3
-local timer = 0
-local trailTimer = 0
-
+local mx = 2.2
+local flipTimer = 0
+local triggerFrame
+local totalDamageFrames
+local totalFlipFrames
+local oldDamageFrame = 0
+local newDamageFrame = 0
 local planeSprite = 0
-
-local mineSprite
-local minePeekX = -5
-local minePeekY = -5
-
+local smokeTrailCounter = 0
+local smokeTrailEntity
+local smokeTrailPosX
+local smokeTrailPosY
+local disableSmokeAtFrame
+local bombSprite
+local bombEntity
+local bombAnimator
+local bombOffX
+local bombOffY
+local bombPeekX
+local bombPeekY
+local firstShotDelay
+local dropTimer = 0
 local firePattern
 local fireSFX
-
-local firstLaunch = 20
+local allowedToDrop = false
+local allowDamageFrames = false
+local fruitSets = {}
+local fruitOffX
+local fruitOffY
 
 function OnInitialise()
-    mineSprite = self.SpawnAttachedSpriteAnimator("Effects/Bullets/bullet bomb", -100, false)
-    mineSprite.position = { x = -5, y = -5 }
-    mineSprite.Initialise("empty")
+    if self.customBehaviourData.HasField("fruitSets") then
+        local f = self.customBehaviourData.GetFieldIntArray("fruitSets")
+        for i = 1, #f do fruitSets[i] = f[i] or 0 end
+    else fruitSets = nil end
+	fruitOffX = self.customBehaviourData.GetFieldFloat("fruitOffX", 0)
+	fruitOffY = self.customBehaviourData.GetFieldFloat("fruitOffY", 0)
 
-    if self.commandArgs.HasField("fireSFX") then fireSFX = self.commandArgs.GetFieldString("fireSFX") else fireSFX = "s_enemyfire_bomber" end
+    triggerFrame = self.customBehaviourData.GetFieldInt("triggerFrame", 4)
+    totalDamageFrames = self.customBehaviourData.GetFieldInt("damageFrames", 5)
+    totalFlipFrames = self.animator.totalFrames - totalDamageFrames
+    smokeTrailEntity = self.customBehaviourData.GetFieldString("smokeTrailEntity", "")
+    smokeTrailPosX = self.customBehaviourData.GetFieldInt("smokeTrailPosX", 0)
+    smokeTrailPosY = self.customBehaviourData.GetFieldInt("smokeTrailPosY", 0)
+    disableSmokeAtFrame = self.customBehaviourData.GetFieldInt("disableSmokeAtFrame", self.animator.totalFrames)
+    bombSprite = self.customBehaviourData.GetFieldString("bombSprite", "")
+    bombEntity = self.customBehaviourData.GetFieldString("bombEntity", "")
+    bombOffX = self.customBehaviourData.GetFieldInt("bombOffX", 0)
+    bombOffY = self.customBehaviourData.GetFieldInt("bombOffY", 0)
+    bombPeekX = bombOffX
+    bombPeekY = bombOffY
+    if bombSprite ~= "" then
+        bombAnimator = self.SpawnAttachedSpriteAnimator(bombSprite, -1)
+        bombAnimator.position = { x = bombOffX, y = bombOffY }
+        bombAnimator.Initialise("empty")
+    end
+    firstShotDelay = self.customBehaviourData.GetFieldInt("firstShotDelay", 0)
+    fireSFX = self.customBehaviourData.GetFieldString("fireSFX", "")
     firePattern = NewFirePatternFromEntityData(self.data)
 end
 
 function OnTick()
-    self.animator.AnimateTo(planeSprite)
+    bombAnimator.position = { x = bombPeekX, y = bombPeekY }
 
-    mineSprite.position = { x = minePeekX, y = minePeekY }
-
-    if ShouldKillPlayerOnTouch() == true then
-        if timer >= 0 then
-            timer = timer - 1
-        end
-
-        if timer <= 0 and planeSprite < 3 then
-            timer = 10
+    if ShouldKillPlayerOnTouch() then
+        if flipTimer > 0 then flipTimer = flipTimer - 1 end
+        if flipTimer == 0 and planeSprite < triggerFrame then
+            flipTimer = 10
             planeSprite = planeSprite + 1
-        elseif timer <= 0 and planeSprite >= 3 then
-            planeSprite = planeSprite + 1
-            mineSprite.Initialise("Effects/Bullets/bullet bomb", 0)
         end
     end
+    if planeSprite >= triggerFrame and not allowDamageFrames then allowDamageFrames = true end
 
+    if mx > 0.8 then mx = mx - 0.01 end
     self.movement = { x = mx, y = 0, z = 0 }
-    mx = mx + 0.001
 
-    local smokePos = { x = self.worldPosition.x - 70, y = self.worldPosition.y + 13 }
-
-    trailTimer = trailTimer - 1
-    if trailTimer <= 0 then
-        trailTimer = 16
-
-        local smokeArgs = NewJSONObject()
-        local smokeTrail = 1
-
-        smokeArgs.AddFieldFloat("mx", smokeTrail)
-        SpawnEntityWorld("smokeRing3", smokePos, smokeArgs)
+    if smokeTrailEntity ~= "" and self.animator.currentFrame < disableSmokeAtFrame then
+        smokeTrailCounter = smokeTrailCounter - 1
+        if smokeTrailCounter <= 0 then
+            smokeTrailCounter = 16
+            local smokeArgs = NewJSONObject()
+            smokeArgs.AddFieldFloat("mx", 1)
+            SpawnEntityWorld(smokeTrailEntity, { x = self.worldPosition.x + smokeTrailPosX, y = self.worldPosition.y + smokeTrailPosY }, smokeArgs)
+        end
     end
 
-    if CanFire() == true then
+    if bombSprite ~= "" and CanFire() then
         firePattern.Tick()
-        if firstLaunch > 0 then
-            firstLaunch = firstLaunch - 1
-        end
-
-        if firePattern.GetTicksTillFire() == 15 or firstLaunch == 15 then
-            PlaySound(fireSFX)
-        end
-
-        if firePattern.GetTicksTillFire() <= 20 or firstLaunch <= 20 and firstLaunch > 0 then
-            minePeekX = minePeekX - 1
-            minePeekY = minePeekY - 3
-        end
-
-        if firePattern.CanFire() and firstLaunch <= 0 then
+        if firstShotDelay > 0 then firstShotDelay = firstShotDelay - 1 end
+        if firePattern.CanFire() and firstShotDelay <= 0 and dropTimer <= 0 then
             firePattern.MarkFired()
-            minePeekX = -5
-            minePeekY = -5
-            mineSprite.position = { x = -5, y = -5 }
-
-            local minePos = { x = self.worldPosition.x - 25, y = self.worldPosition.y - 65 }
-
-            local mineArgs = NewJSONObject()
-            mineArgs.AddFieldFloat("my", -3)
-
-            SpawnEntityWorld("bullet2_enemy_bomb", minePos, mineArgs)
+            dropTimer = 32
         end
     end
-            
+
+    if bombSprite ~= "" and allowDamageFrames then
+        if not allowedToDrop and dropTimer == 30 then
+            bombAnimator.Initialise(bombSprite, 0)
+            allowedToDrop = true
+        end
+        if dropTimer > 0 then dropTimer = dropTimer - 1 end
+        if dropTimer == 31 and fireSFX ~= "" then PlaySound(fireSFX) end
+        if dropTimer <= 31 and dropTimer > 1 then
+            bombPeekX = bombPeekX - 0.8
+            bombPeekY = bombPeekY - 3
+        elseif dropTimer == 1 then
+            bombPeekX = bombOffX
+            bombPeekY = bombOffY
+            bombAnimator.position = { x = bombOffX, y = bombOffY }
+            local bombArgs = NewJSONObject()
+            bombArgs.AddFieldFloat("my", -3)
+            if bombEntity ~= "" then SpawnEntityWorld(bombEntity, { x = self.worldPosition.x + ( -24 + bombOffX ), y = self.worldPosition.y + ( -90 + bombOffY ) }, bombArgs) end
+        end
+    end
+
+    if not allowDamageFrames then self.animator.GoTo(planeSprite) else self.animator.GoTo(newDamageFrame + totalFlipFrames) end
+    if self.lifetime > 40 then
+        oldDamageFrame = newDamageFrame
+        newDamageFrame = self.GetDamageFrame(self.data.maxHitPoints, self.hitPoints, totalDamageFrames)
+        self.HandleDamageEffects(newDamageFrame, oldDamageFrame)
+    end
+
     if self.position.x > 840 then self.Deactivate() end
 end
 
 function OnKill()
-    self.SpawnShipShards(16, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0)
-    self.SpawnShipDebris(8, -6, 6, -20, 0, 0, 0, 0, 10, 0, 5)
+    if fruitSets ~= nil then
+        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x + fruitOffX, self.worldPosition.y + fruitOffY, fruitSets[i]) end
+    end
+    if self.customBehaviourData.HasField("shipShardsData") then
+        local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
+        self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
+    end
+    if self.customBehaviourData.HasField("shipDebrisData") then
+        local d = self.customBehaviourData.GetFieldFloatArray("shipDebrisData")
+        self.SpawnShipDebris(d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
+    end
 end
 
 function CanFire()
-    return self.position.x >= 20
+    return allowDamageFrames and self.position.x <= 720
 end
 
 function HasCollision()
@@ -104,5 +146,5 @@ function HasCollision()
 end
 
 function ShouldKillPlayerOnTouch()
-    return self.position.x >= -20
+    return self.position.x >= -40
 end

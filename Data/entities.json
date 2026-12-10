@@ -8,6 +8,8 @@
 
   // ########################### ││   B O S S E S  ││ ########################### //
 
+  // TO-DO: Expose car part sprites
+
   {
     "name": "bossc_car_transport",
     "sprite": "empty",
@@ -17,7 +19,9 @@
       "fireSFX": "s_laser",
       "topOffsetX": 0,
       "topOffsetY": 0,
-      "cartype": 0
+      "cartype": 0,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_tan_1",
     "secondaryDebrisEntity": "debris_tan_2",
@@ -38,7 +42,9 @@
       "fireSFX": "s_laser",
       "topOffsetX": 0,
       "topOffsetY": 0,
-      "cartype": 1
+      "cartype": 1,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
@@ -59,7 +65,9 @@
       "fireSFX": "s_laser",
       "topOffsetX": 0,
       "topOffsetY": 0,
-      "cartype": 2
+      "cartype": 2,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
@@ -80,7 +88,9 @@
       "fireSFX": "s_laser",
       "topOffsetX": 0,
       "topOffsetY": 0,
-      "cartype": 3
+      "cartype": 3,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
@@ -109,7 +119,9 @@
       "frontTurretOffsetY": -20,
       "missileLauncherOffsetX": 53,
       "missileLauncherOffsetY": 87,
-      "cartype": 4
+      "cartype": 4,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
@@ -156,7 +168,9 @@
       "missileSFX": "s_woosh",
       "subOffX": 160,
       "subOffY": -160,
-      "subEntity": "bossc_subship"
+      "subEntity": "bossc_subship",
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_yellow_1",
     "secondaryDebrisEntity": "debris_yellow_2",
@@ -175,7 +189,9 @@
     "customBehaviourData": {
       "luaScript": "luaSubShip",
       "fruitSets": [12],
-      "hangtime": 7000,
+      "fruitOffX": -50,
+      "fruitOffY": -100,
+      "hangTime": 7000,
       "topMissileOffX": 30,
       "topMissileOffY": 126,
       "bottomMissileOffX": 30,
@@ -186,7 +202,9 @@
       "spawnOffY": 0,
       "hatchSprite": "Sprites/Boss 3/sub ship back",
       "hatchOffX": -105,
-      "hatchOffY": -6.5
+      "hatchOffY": -6.5,
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_yellow_1",
     "secondaryDebrisEntity": "debris_yellow_2",
@@ -205,7 +223,9 @@
     "customBehaviourData": {
       "luaScript": "bossc_squidmother",
       "fruitSets": [14],
-      "hangtime": 20000,
+      "fruitOffX": -50,
+      "fruitOffY": -100,
+      "hangTime": 20000,
       "topMissileOffX": -110,
       "topMissileOffY": 106,
       "bottomMissileOffX": -130,
@@ -217,7 +237,9 @@
       "hatchSortOffset": 1,
       "spawnedEntity": "squid",
       "spawnOffX": 25,
-      "spawnOffY": 25
+      "spawnOffY": 25,
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 0,
@@ -543,7 +565,9 @@
       "missileSFX": "s_woosh",
       "subOffX": 160,
       "subOffY": -160,
-      "subEntity": "boss_subship"
+      "subEntity": "boss_subship",
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_yellow2_1",
     "secondaryDebrisEntity": "debris_yellow2_2",
@@ -564,7 +588,9 @@
     "customBehaviourData": {
       "luaScript": "boss_subship",
       "fruitSets": [12],
-      "hangtime": 7000,
+      "fruitOffX": -50,
+      "fruitOffY": -100,
+      "hangTime": 7000,
       "topMissileOffX": 60,
       "topMissileOffY": 166,
       "bottomMissileOffX": 60,
@@ -575,7 +601,9 @@
       "spawnOffY": 0,
       "hatchSprite": "Sprites/Boss 3/sub ship back",
       "hatchOffX": -81,
-      "hatchOffY": 0
+      "hatchOffY": 0,
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_yellow2_1",
     "secondaryDebrisEntity": "debris_yellow2_2",
@@ -666,7 +694,9 @@
     "customBehaviourData": {
       "luaScript": "boss_squidmother",
       "fruitSets": [12],
-      "hangtime": 18000,
+      "fruitOffX": -50,
+      "fruitOffY": -100,
+      "hangTime": 18000,
       "topMissileOffX": -115,
       "topMissileOffY": 120,
       "bottomMissileOffX": -115,
@@ -684,6 +714,7 @@
       "turretOffX": 33.2,
       "turretOffY": -3.8,
       "fireSFX": "s_huge_bullet",
+      "ignoreEnemyShotSpeed": false,
       "turretData": {
         "bulletCount": {
           "easy": 2,
@@ -702,7 +733,9 @@
         },
         "bulletSpreadAngle": 70,
         "bulletEntity": "enemyshot_huge_bullet"
-      }
+      },
+      "shipShardsData": [100, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [30, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 0,
@@ -838,9 +871,13 @@
     "customBehaviourData": {
       "luaScript": "enemy_boat_big",
       "fruitSets": [6],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "wakeSprite": "Effects/Water/boat wake 2",
       "wakePosX": -70,
-      "wakePosY": -48
+      "wakePosY": -48,
+      "shipShardsData": [40, -6, 0, -15, 5, 30, 0, 0, 0, 0, 0],
+      "shipDebrisData": [40, -12, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 0,
@@ -861,9 +898,13 @@
     "customBehaviourData": {
       "luaScript": "enemy_boat_small",
       "fruitSets": [4],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "wakeSprite": "Effects/Water/boat wake",
       "wakePosX": -21,
-      "wakePosY": -20
+      "wakePosY": -20,
+      "shipShardsData": [10, -6, 0, -15, 5, 30, 40, 0, 0, 0, 0],
+      "shipDebrisData": [4, -12, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 0,
@@ -884,9 +925,13 @@
     "customBehaviourData": {
       "luaScript": "enemy_boat_big",
       "fruitSets": [6],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "wakeSprite": "Effects/Water/boat wake 2",
       "wakePosX": -70,
-      "wakePosY": -48
+      "wakePosY": -48,
+      "shipShardsData": [40, -6, 0, -15, 5, 30, 0, 0, 0, 0, 0],
+      "shipDebrisData": [40, -12, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "turrets": [
       {
@@ -915,9 +960,13 @@
     "customBehaviourData": {
       "luaScript": "enemy_boat_small",
       "fruitSets": [4],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "wakeSprite": "Effects/Water/boat wake",
       "wakePosX": -21,
-      "wakePosY": -20
+      "wakePosY": -20,
+      "shipShardsData": [10, -6, 0, -15, 5, 30, 40, 0, 0, 0, 0],
+      "shipDebrisData": [4, -12, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "turrets": [
       {
@@ -974,7 +1023,8 @@
         "normal": [ 60 ],
         "hard": [ 40 ],
         "nasty": [ 50 ]
-      }
+      },
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
     },
     "explosionEntity": "explosionSmall",
     "explosionX": 0,
@@ -994,7 +1044,8 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "enemy_saucer",
-      "allowedToShoot": false
+      "allowedToShoot": false,
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
     },
     "explosionEntity": "explosionSmall",
     "explosionX": 0,
@@ -1048,7 +1099,8 @@
         "normal": [ 99999 ],
         "hard": [ 99999 ],
         "nasty": [ 99999 ]
-      }
+      },
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
     },
     "explosionEntity": "explosionSmall",
     "explosionX": 0,
@@ -1081,6 +1133,8 @@
     "customBehaviourData": {
       "luaScript": "enemy_goldfish",
       "fruitSets": [0],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "fireSFX": "s_laser2",
       "turretData": {
         "bulletCount": {
@@ -1101,13 +1155,15 @@
         "bulletSpreadAngle": 120,
         "bulletEntity": "enemyshot_normal"
       },
+      "ignoreEnemyShotSpeed": false,
       "firePattern": {
       "veryEasy": [ 200 ],
       "easy":     [ 200 ],
       "normal":   [ 200 ],
       "hard":     [ 200 ],
       "nasty":    [ 200 ]
-      }
+      },
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
     }
   },
   {
@@ -1115,7 +1171,9 @@
     "sprite": "Sprites/Enemies/ray",
     "behaviour": "Lua",
     "customBehaviourData": {
-      "luaScript": "enemy_ray"
+      "luaScript": "enemy_ray",
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "explosionEntity": "explosionMedium",
     "explosionX": 0,
@@ -1138,7 +1196,8 @@
       "luaScript": "enemy_fastship",
       "smokeTrailEntity": "rocketTrail",
       "smokeTrailPosX": 0,
-      "smokeTrailPosY": 0
+      "smokeTrailPosY": 0,
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
     },
     "explosionEntity": "explosionSmall",
     "explosionX": 0,
@@ -1160,7 +1219,8 @@
       "luaScript": "enemy_dragonfly",
       "smokeTrailEntity": "rocketTrail",
       "smokeTrailPosX": -20,
-      "smokeTrailPosY": 0
+      "smokeTrailPosY": 0,
+      "shipDebrisData": [2, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "explosionEntity": "explosionSmall",
     "mainDebrisEntity": "debris_orange2_1",
@@ -1181,14 +1241,16 @@
       "baseAcceleration": 0.2,
       "focusAcceleration": 0.15,
       "movementThreshold": 5,
-      "hangtime": 900,
+      "hangTime": 900,
       "invulnTime": 130,
       "firstShotDelay": 150,
       "entityType": 0,
       "bottomSprite": "Sprites/Enemies/squid bottom",
       "bottomOffX": 1.4,
       "bottomOffY": 2.5,
-      "bottomSortOrder": -1
+      "bottomSortOrder": -1,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets" : [
       {
@@ -1280,17 +1342,21 @@
     "customBehaviourData": {
       "luaScript": "enemy_squid",
       "fruitSets": [5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.2,
       "focusAcceleration": 0.15,
       "movementThreshold": 6,
-      "hangtime": 2000,
+      "hangTime": 2000,
       "invulnTime": 130,
       "firstShotDelay": 150,
-      "entityType": 1,
+      "entityType": 0,
       "bottomSprite": "Sprites/Enemies/big squid bottom",
       "bottomOffX": 1.7,
       "bottomOffY": 6,
-      "bottomSortOrder": -1
+      "bottomSortOrder": -1,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "turrets" : [
       {
@@ -1383,17 +1449,21 @@
     "customBehaviourData": {
       "luaScript": "enemy_squid",
       "fruitSets": [5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.1,
       "focusAcceleration": 0.1,
       "movementThreshold": 4,
-      "hangtime": 2000,
+      "hangTime": 2000,
       "invulnTime": 130,
       "firstShotDelay": 150,
-      "entityType": 1,
+      "entityType": 0,
       "bottomSprite": "Sprites/Enemies/squid bottom pink",
       "bottomOffX": 3,
       "bottomOffY": 8,
-      "bottomSortOrder": -1
+      "bottomSortOrder": -1,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "turrets" : [
       {
@@ -1488,14 +1558,16 @@
       "baseAcceleration": 0.2,
       "focusAcceleration": 0.15,
       "movementThreshold": 5,
-      "hangtime": 900,
+      "hangTime": 900,
       "invulnTime": 130,
       "firstShotDelay": 119,
       "entityType": 0,
       "bottomSprite": "Sprites/Enemies/mini trashcan bottom",
       "bottomOffX": 1.4,
       "bottomOffY": 2,
-      "bottomSortOrder": -1
+      "bottomSortOrder": -1,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets" : [
       {
@@ -1570,17 +1642,21 @@
     "customBehaviourData": {
       "luaScript": "enemy_squid",
       "fruitSets": [5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.2,
       "focusAcceleration": 0.15,
       "movementThreshold": 6,
-      "hangtime": 1600,
+      "hangTime": 1600,
       "invulnTime": 70,
       "firstShotDelay": 0,
-      "entityType": 1,
+      "entityType": 0,
       "bottomSprite": "Sprites/Enemies/laser squid bottom",
       "bottomOffX": 3,
       "bottomOffY": 8,
-      "bottomSortOrder": 1
+      "bottomSortOrder": 1,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "turrets": [
       {
@@ -1665,6 +1741,8 @@
     "customBehaviourData": {
       "luaScript": "enemy_minitick",
       "fruitSets": [2],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "bottomSprite": "Sprites/Enemies/tick bottom small",
       "bottomOffX": 1.4,
       "bottomOffY": 2,
@@ -1672,7 +1750,9 @@
       "eyeSprite": "Sprites/Enemies/glowing eye small",
       "eyeOffX": 1,
       "eyeOffY": -2.6,
-      "eyeSortOrder": -2
+      "eyeSortOrder": -2,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets" : [
       {
@@ -1733,13 +1813,15 @@
     "customBehaviourData": {
       "luaScript": "enemy_squid",
       "fruitSets": [3, 4, 5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.1,
       "focusAcceleration": 0.1,
       "movementThreshold": 4,
-      "hangtime": 4000,
+      "hangTime": 4000,
       "invulnTime": 130,
       "firstShotDelay": 200,
-      "entityType": 2,
+      "entityType": 1,
       "bottomSprite": "Sprites/Enemies/tick bottom red",
       "bottomOffX": 1.4,
       "bottomOffY": 2,
@@ -1747,7 +1829,9 @@
       "eyeSprite": "Sprites/Enemies/glowing eye",
       "eyeOffX": 1,
       "eyeOffY": -5.5,
-      "eyeSortOrder": -2
+      "eyeSortOrder": -2,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets" : [
       {
@@ -1808,13 +1892,15 @@
     "customBehaviourData": {
       "luaScript": "enemy_squid",
       "fruitSets": [3, 4, 5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.1,
       "focusAcceleration": 0.1,
       "movementThreshold": 4,
-      "hangtime": 4000,
+      "hangTime": 4000,
       "invulnTime": 130,
       "firstShotDelay": 200,
-      "entityType": 2,
+      "entityType": 1,
       "bottomSprite": "Sprites/Enemies/tick bottom yellow",
       "bottomOffX": 1.4,
       "bottomOffY": 2,
@@ -1822,7 +1908,9 @@
       "eyeSprite": "Sprites/Enemies/glowing eye",
       "eyeOffX": 1,
       "eyeOffY": -5.5,
-      "eyeSortOrder": -2
+      "eyeSortOrder": -2,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets" : [
       {
@@ -1883,13 +1971,15 @@
     "customBehaviourData": {
       "luaScript": "enemy_squid",
       "fruitSets": [3, 4, 5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.1,
       "focusAcceleration": 0.1,
       "movementThreshold": 4,
-      "hangtime": 4000,
+      "hangTime": 4000,
       "invulnTime": 130,
       "firstShotDelay": 200,
-      "entityType": 2,
+      "entityType": 1,
       "bottomSprite": "Sprites/Enemies/tick bottom",
       "bottomOffX": 1.4,
       "bottomOffY": 2,
@@ -1897,7 +1987,9 @@
       "eyeSprite": "Sprites/Enemies/glowing eye",
       "eyeOffX": 1,
       "eyeOffY": -5.5,
-      "eyeSortOrder": -2
+      "eyeSortOrder": -2,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets" : [
       {
@@ -1958,16 +2050,20 @@
     "customBehaviourData": {
       "luaScript": "enemy_starfish",
       "fruitSets": [4],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.2,
       "focusAcceleration": 0.15,
       "movementThreshold": 5,
-      "hangtime": 1200,
+      "hangTime": 1200,
       "invulnTime": 130,
       "firstShotDelay": 100,
       "backSprite": "Sprites/Enemies/starfish back small",
       "backOffX": 0,
       "backOffY": 0,
-      "backSortOrder": -1
+      "backSortOrder": -1,
+      "shipShardsData": [30, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [3, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets": [
       {
@@ -2113,16 +2209,20 @@
     "customBehaviourData": {
       "luaScript": "enemy_starfish",
       "fruitSets": [4],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.2,
       "focusAcceleration": 0.15,
       "movementThreshold": 5,
-      "hangtime": 1500,
+      "hangTime": 1500,
       "invulnTime": 130,
       "firstShotDelay": 100,
       "backSprite": "Sprites/Enemies/starfish back med",
       "backOffX": 0,
       "backOffY": 0,
-      "backSortOrder": -1
+      "backSortOrder": -1,
+      "shipShardsData": [30, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [3, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets": [
       {
@@ -2268,16 +2368,20 @@
     "customBehaviourData": {
       "luaScript": "enemy_starfish",
       "fruitSets": [4],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.2,
       "focusAcceleration": 0.15,
       "movementThreshold": 5,
-      "hangtime": 1500,
+      "hangTime": 1500,
       "invulnTime": 130,
       "firstShotDelay": 100,
       "backSprite": "Sprites/Enemies/starfish back big",
       "backOffX": 0,
       "backOffY": 0,
-      "backSortOrder": -1
+      "backSortOrder": -1,
+      "shipShardsData": [30, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [3, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets": [
       {
@@ -2424,7 +2528,9 @@
       "luaScript":"enemy_greenbigun",
       "smokeTrailEntity": "smokeRing2",
       "smokeTrailPosX": -54,
-      "smokeTrailPosY": 0
+      "smokeTrailPosY": 0,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "explosionEntity": "explosionMedium",
     "explosionX": 5,
@@ -2523,7 +2629,9 @@
       "smokeTrailPosY": 2,
       "expertTurretEntity": "turretBigUnSlower",
       "expertTurretPosX": 20,
-      "expertTurretPosY": 45
+      "expertTurretPosY": 45,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 5,
@@ -2625,7 +2733,9 @@
       "expertTurretPosY1": 65,
       "expertTurretEntity2": "turretBigUnSlower",
       "expertTurretPosX2": 30,
-      "expertTurretPosY2": -65
+      "expertTurretPosY2": -65,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 5,
@@ -2720,9 +2830,13 @@
     "customBehaviourData": {
       "luaScript": "enemy_gunship",
       "fruitSets": [4],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "smokeTrailEntity": "smokeRing1",
       "smokeTrailPosX": -45,
-      "smokeTrailPosY": 1
+      "smokeTrailPosY": 1,
+      "shipShardsData": [40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2],
+      "shipDebrisData": [4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "turrets": [
       {
@@ -2876,9 +2990,13 @@
     "customBehaviourData": {
       "luaScript": "enemy_thrustership",
       "fruitSets": [6],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "smokeTrailEntity": "smokeRing2",
       "smokeTrailPosX": -90,
-      "smokeTrailPosY": 0
+      "smokeTrailPosY": 0,
+      "shipShardsData": [30, -14, 7, -22, 4, 0, 40, 2, 5, 2, 5],
+      "shipDebrisData": [4, -24, 15, -44, 9, 0, 40, 2, 5, 2, 5]
     },
     "turrets": [
       {
@@ -2952,6 +3070,8 @@
     "customBehaviourData": {
       "luaScript": "enemy_bigthrustership",
       "fruitSets": [12],
+      "fruitOffX": -50,
+      "fruitOffY": -100,
       "topWingSprite": "Sprites/Boss 2/top fin",
       "topWingOffX": -24,
       "topWingOffY": 110,
@@ -2966,7 +3086,9 @@
       "engineHitPoints": 600,
       "smokeTrailEntity": "smokeRing1",
       "smokeTrailPosX": -170,
-      "smokeTrailPosY": 2
+      "smokeTrailPosY": 2,
+      "shipShardsData": [160, -14, 7, -22, 4, 0, 40, 2, 5, 2, 5],
+      "shipDebrisData": [40, -24, 15, -44, 9, 0, 40, 2, 5, 2, 5]
     },
     "turrets": [
       {
@@ -2996,6 +3118,8 @@
     "customBehaviourData": {
       "luaScript": "enemy_pinkship",
       "fruitSets": [3],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "fireSFX": "s_laser",
       "topGunY": 68,
       "topGunX": -30,
@@ -3003,9 +3127,12 @@
       "bottomGunX": -30,
       "bulletEntity": "enemyshot_laser",
       "bulletSpeed": [6, 6, 8, 10, 12],
+      "ignoreEnemyShotSpeed": false,
       "smokeTrailEntity": "smokeRing2",
       "smokeTrailPosX": -60,
-      "smokeTrailPosY": 0
+      "smokeTrailPosY": 0,
+      "shipShardsData": [80, -14, 7, -22, 4, 0, 40, 2, 5, 2, 5],
+      "shipDebrisData": [8, -14, 7, -22, 4, 0, -40, 2, 5, 2, 5]
     },
     "explosionEntity": "explosionMedium",
     "explosionX": 0,
@@ -3089,6 +3216,8 @@
     "customBehaviourData": {
       "luaScript": "enemy_bigpinkship",
       "fruitSets": [3, 5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "topGunX": -60,
       "topGunY": 128,
       "bottomGunX": -60,
@@ -3114,6 +3243,7 @@
         "bulletSpreadAngle": 120,
         "bulletEntity": "enemyshot_normal"
       },
+      "ignoreEnemyShotSpeed": false,
       "fireSFX": "s_laser",
       "firePattern": {
       "veryEasy": [ 200 ],
@@ -3124,7 +3254,9 @@
       },
       "smokeTrailEntity": "smokeRing2",
       "smokeTrailPosX": -100,
-      "smokeTrailPosY": 0
+      "smokeTrailPosY": 0,
+      "shipShardsData": [80, -14, 7, -22, 4, 0, -40, 2, 5, 2, 5],
+      "shipDebrisData": [8, -14, 7, -22, 4, 0, -40, 2, 5, 2, 5]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 0,
@@ -3216,6 +3348,8 @@
     "customBehaviourData": {
       "luaScript":"enemy_homingship",
       "fruitSets": [5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "smokeTrailEntity": "smokeRing1",
       "smokeTrailPosX": -73,
       "smokeTrailPosY": 2,
@@ -3230,7 +3364,9 @@
         "normal": [ 120 ],
         "hard": [ 120 ],
         "nasty": [ 120 ]
-      }
+      },
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 0,
@@ -3292,13 +3428,17 @@
     "customBehaviourData": {
       "luaScript": "enemy_flipplane",
       "fruitSets": [5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "damageFrames": 5,
       "topTurretEntity": "turretFlipPlane1",
       "topTurretX": -22,
       "topTurretY": 67,
       "bottomTurretEntity": "turretFlipPlane2",
       "bottomTurretX": -22,
-      "bottomTurretY": -74
+      "bottomTurretY": -74,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, -40, 2, 6, 2, 6],
+      "shipDebrisData": [8, -14, 8, -22, 5, 0, -40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_purple_1",
     "secondaryDebrisEntity": "debris_purple_2",
@@ -3362,10 +3502,17 @@
     "customBehaviourData": {
       "luaScript": "enemy_megaspinner",
       "fruitSets": [3, 4, 5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
       "baseAcceleration": 0.1,
       "focusAcceleration": 0.1,
       "movementThreshold": 4,
-      "hangtime": 4000,
+      "hangTime": 4000,
+      "smokeTrailEntity": "smokeRing2",
+      "smokeTrailPosX": -130,
+      "smokeTrailPosY": 0,
+      "smokeTrailSpacing": 60,
+      "disableSmokeAtFrame": 6,
       "topMissileOffX": 130,
       "topMissileOffY": 216,
       "bottomMissileOffX": 130,
@@ -3379,10 +3526,8 @@
         "hard": [ 200 ],
         "nasty": [ 200 ]
       },
-      "smokeTrailEntity": "smokeRing2",
-      "smokeTrailPosX": -130,
-      "smokeTrailPosY": 0,
-      "smokeTrailSpacing": 60
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": -5,
@@ -3519,7 +3664,9 @@
     "customBehaviourData": {
       "luaScript": "enemy_minelayer",
       "fruitSets": [3, 5, 12],
-      "hangtime": 4500,
+      "fruitOffX": -50,
+      "fruitOffY": -100,
+      "hangTime": 4500,
       "topMissileOffX": 60,
       "topMissileOffY": 146,
       "bottomMissileOffX": 60,
@@ -3530,7 +3677,9 @@
       "spawnOffY": -30,
       "hatchSprite": "Sprites/Enemies/mine layer hatch",
       "hatchOffX": -81,
-      "hatchOffY": 0
+      "hatchOffY": 0,
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_purple_1",
     "secondaryDebrisEntity": "debris_purple_2",
@@ -3618,7 +3767,9 @@
     "sprite": "Sprites/Enemies/monorail pod",
     "behaviour": "Lua",
     "customBehaviourData": {
-      "luaScript": "enemy_monorailpod"
+      "luaScript": "enemy_monorailpod",
+      "shipShardsData": [2, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4],
+      "shipDebrisData": [2, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4]
     },
     "explosionEntity": "explosionMedium",
     "explosionX": 0,
@@ -3698,14 +3849,29 @@
     "sprite": "Sprites/Enemies/bomber",
     "behaviour": "Lua",
     "customBehaviourData": {
-      "luaScript": "enemy2_bomberr",
+      "luaScript": "enemy2_bomber",
+      "fruitSets": [5],
+      "fruitOffX": 0,
+      "fruitOffY": 0,
+      "triggerFrame": 4,
+      "damageFrames": 5,
+      "smokeTrailEntity": "smokeRing3",
+      "smokeTrailPosX": -70,
+      "smokeTrailPosY": 1,
+      "bombSprite": "Effects/Bullets/bullet bomb",
+      "bombEntity": "enemyshot_bomb",
+      "bombOffX": -5,
+      "bombOffY": -20,
+      "fireSFX": "s_enemyfire_bomber",
       "firePattern": {
         "veryEasy": [ 200 ],
         "easy": [ 150 ],
         "normal": [ 100 ],
         "hard": [ 80 ],
         "nasty": [ 60 ]
-      }
+      },
+      "shipShardsData": [80, -14, 8, -22, 5, 0, -40, 2, 6, 2, 6],
+      "shipDebrisData": [8, -14, 8, -22, 5, 0, -40, 2, 6, 2, 6]
     },
     "explosionEntity": "explosionBig",
     "explosionX": 0,
@@ -3713,11 +3879,47 @@
     "mainDebrisEntity": "debris_red_1",
     "secondaryDebrisEntity": "debris_red_2",
     "sortOrder": 9000,
-    "maxHitPoints": 300,
+    "maxHitPoints": 400,
     "isEnemy": true,
     "highlightPoints": true,
     "points": 1000,
-    "primaryTargetValue": 2
+    "primaryTargetValue": 4,
+    "damageEffects": [
+      {
+        "frame": 3,
+        "parachuterChance": 0.33,
+        "parachuterX": 60,
+        "parachuterY": 0,
+        "shards": [
+          {
+            "entity": "debris_red_1",
+            "x": -10,
+            "y": -40,
+            "mx": -3,
+            "my": -8,
+            "frame": 9,
+            "type": 1
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "parachuterChance": 0.33,
+        "parachuterX": 60,
+        "parachuterY": 0,
+        "shards": [
+          {
+            "entity": "debris_red_2",
+            "x": 10,
+            "y": 40,
+            "mx": 3,
+            "my": -5,
+            "frame": 8,
+            "type": 1
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "enemy2_homingfishfighter",
@@ -3740,7 +3942,8 @@
         "normal": [ 60 ],
         "hard": [ 40 ],
         "nasty": [ 40 ]
-      }
+      },
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
     },
     "explosionEntity": "explosionSmall",
     "explosionX": 0,

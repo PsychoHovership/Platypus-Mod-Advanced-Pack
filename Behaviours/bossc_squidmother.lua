@@ -1,14 +1,15 @@
 local mx
 local my
-local hangtime
+local targetX
+local targetY
+local leaveDirection
+local hangTime
 local deathFallbackTick = 0
 local topMissileOffX
 local topMissileOffY
 local bottomMissileOffX
 local bottomMissileOffY
 local missileSFX
-local targetX
-local targetY
 local hatchSprite
 local hatchAnimator
 local hatchOffX
@@ -17,18 +18,23 @@ local spawnedEntity
 local spawnOffX
 local spawnOffY
 local fruitSets = {}
+local fruitOffX
+local fruitOffY
 
 function OnInitialise()
     if self.customBehaviourData.HasField("fruitSets") then
         local f = self.customBehaviourData.GetFieldIntArray("fruitSets")
         for i = 1, #f do fruitSets[i] = f[i] or 0 end
     else fruitSets = nil end
+	fruitOffX = self.customBehaviourData.GetFieldFloat("fruitOffX", 0)
+	fruitOffY = self.customBehaviourData.GetFieldFloat("fruitOffY", 0)
 
     mx = self.commandArgs.GetFieldFloat("mx", 0)
     my = self.commandArgs.GetFieldFloat("my", 0)
     targetX = self.commandArgs.GetFieldFloat("targetX", 550)
     targetY = -self.commandArgs.GetFieldFloat("targetY", 300)
-	hangtime = self.customBehaviourData.GetFieldInt("hangtime", self.data.speedKillTimer * 2)
+    leaveDirection = self.commandArgs.GetFieldString("leaveDirection", "left")
+	hangTime = self.customBehaviourData.GetFieldInt("hangTime", self.data.speedKillTimer * 2)
 
     topMissileOffX = self.customBehaviourData.GetFieldFloat("topMissileOffX", -110)
     topMissileOffY = self.customBehaviourData.GetFieldFloat("topMissileOffY", 106)
@@ -60,10 +66,16 @@ function OnTick()
     local currentFrame = self.GetDamageFrame(self.hitPoints)
     self.HandleDamageEffects(currentFrame, oldFrame)
 
-    if self.lifetime > hangtime then
-        targetX = -1000
-        if self.position.x < -400 then self.Deactivate() end
+	if self.lifetime > hangTime then
+		if leaveDirection == "right" then
+			targetX = 1400
+			if self.position.x > 1000 then self.Deactivate() end
+		else
+            targetX = -1000
+            if self.position.x < -400 then self.Deactivate() end
+        end
     end
+
     if oldFrame ~= currentFrame then CreateExplosionSquare(self.worldPosition.x - 30, self.worldPosition.y + 80, 240, 246) end
     if self.hitPoints < -500 then self.Kill() end
 
@@ -116,14 +128,20 @@ end
 
 function OnKill()
     if fruitSets ~= nil then
-        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x - 50, self.worldPosition.y - 100, fruitSets[i]) end
+        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x + fruitOffX, self.worldPosition.y + fruitOffY, fruitSets[i]) end
     end
     SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y - 50 })
     SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y - 50 })
     SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y + 50 })
     SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y + 50 })
-    self.SpawnShipShards(160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6)
-    self.SpawnShipDebris(40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6)
+    if self.customBehaviourData.HasField("shipShardsData") then
+        local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
+        self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
+    end
+    if self.customBehaviourData.HasField("shipDebrisData") then
+        local d = self.customBehaviourData.GetFieldFloatArray("shipDebrisData")
+        self.SpawnShipDebris(d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
+    end
 end
 
 function CanFire()

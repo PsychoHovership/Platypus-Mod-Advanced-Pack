@@ -3,6 +3,7 @@ local xAcceleration
 local smokeTrailEntity
 local smokeTrailPosX
 local smokeTrailPosY
+local disableSmokeAtFrame
 local expertTurretEntity
 local expertTurretPosX
 local expertTurretPosY
@@ -11,11 +12,12 @@ function OnInitialise()
     mx = self.data.speed
     xAcceleration = self.commandArgs.GetFieldFloat("acceleration", 0.002)
     smokeTrailEntity = self.customBehaviourData.GetFieldString("smokeTrailEntity", "")
-    smokeTrailPosX = self.customBehaviourData.GetFieldInt("smokeTrailPosX", 0)
-    smokeTrailPosY = self.customBehaviourData.GetFieldInt("smokeTrailPosY", 0)
+    smokeTrailPosX = self.customBehaviourData.GetFieldFloat("smokeTrailPosX", 0)
+    smokeTrailPosY = self.customBehaviourData.GetFieldFloat("smokeTrailPosY", 0)
+    disableSmokeAtFrame = self.customBehaviourData.GetFieldInt("disableSmokeAtFrame", self.animator.totalFrames)
     expertTurretEntity = self.customBehaviourData.GetFieldString("expertTurretEntity", "")
-    expertTurretPosX = self.customBehaviourData.GetFieldInt("expertTurretPosX", 0)
-    expertTurretPosY = self.customBehaviourData.GetFieldInt("expertTurretPosY", 0)
+    expertTurretPosX = self.customBehaviourData.GetFieldFloat("expertTurretPosX", 0)
+    expertTurretPosY = self.customBehaviourData.GetFieldFloat("expertTurretPosY", 0)
     if Globals.difficulty > 1 then
         if expertTurretEntity ~= "" then CreateTurret(expertTurretEntity, expertTurretPosX, expertTurretPosY, self, Globals.firewait) end
     end
@@ -25,7 +27,7 @@ function OnTick()
     self.movement = { x = mx, y = 0, z = 0 }
     mx = mx + xAcceleration
 
-    if smokeTrailEntity ~= "" and self.lifetime % 16 == 0 then
+    if smokeTrailEntity ~= "" and self.lifetime % 16 == 0 and mx > -0.5 and self.animator.currentFrame < disableSmokeAtFrame then
         local smokeArgs = NewJSONObject()
         smokeArgs.AddFieldFloat("mx", 1)
         smokeArgs.AddFieldInt("layer", 1)
@@ -41,8 +43,14 @@ function OnTick()
 end
 
 function OnKill()
-    self.SpawnShipShards(40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2)
-    self.SpawnShipDebris(4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4)
+    if self.customBehaviourData.HasField("shipShardsData") then
+        local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
+        self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
+    end
+    if self.customBehaviourData.HasField("shipDebrisData") then
+        local d = self.customBehaviourData.GetFieldFloatArray("shipDebrisData")
+        self.SpawnShipDebris(d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
+    end
 end
 
 function CanFire()

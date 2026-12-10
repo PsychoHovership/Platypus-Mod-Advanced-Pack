@@ -5,7 +5,8 @@ local focusY
 local baseAcceleration
 local focusAcceleration
 local movementThreshold
-local hangtime
+local leaveDirection
+local hangTime
 local invulnTime
 local firstShotDelay
 local entityType
@@ -21,24 +22,24 @@ local eyeOffY
 local eyeSortOrder
 local eyeAnimator
 local fruitSets = {}
+local fruitOffX
+local fruitOffY
 
 function OnInitialise()
-    if self.commandArgs.HasField("fruitSets") then
-        local f = self.commandArgs.GetFieldIntArray("fruitSets")
+    if self.customBehaviourData.HasField("fruitSets") then
+        local f = self.customBehaviourData.GetFieldIntArray("fruitSets")
         for i = 1, #f do fruitSets[i] = f[i] or 0 end
-    else
-        if self.customBehaviourData.HasField("fruitSets") then
-            local f = self.customBehaviourData.GetFieldIntArray("fruitSets")
-            for i = 1, #f do fruitSets[i] = f[i] or 0 end
-        else fruitSets = nil end
-    end
+    else fruitSets = nil end
+	fruitOffX = self.customBehaviourData.GetFieldFloat("fruitOffX", 0)
+	fruitOffY = self.customBehaviourData.GetFieldFloat("fruitOffY", 0)
 
     focusX = self.commandArgs.GetFieldFloat("focus_x", 500)
     focusY = -self.commandArgs.GetFieldFloat("focus_y", 350)
+    leaveDirection = self.commandArgs.GetFieldString("leaveDirection", "left")
     baseAcceleration = self.customBehaviourData.GetFieldFloat("baseAcceleration", 0)
     focusAcceleration = self.customBehaviourData.GetFieldFloat("focusAcceleration", 0)
     movementThreshold = self.customBehaviourData.GetFieldFloat("movementThreshold", 0)
-    hangtime = self.customBehaviourData.GetFieldInt("hangtime", 900)
+    hangTime = self.customBehaviourData.GetFieldInt("hangTime", 900)
     invulnTime = self.customBehaviourData.GetFieldInt("invulnTime", 0)
     firstShotDelay = self.customBehaviourData.GetFieldInt("firstShotDelay", 0)
     entityType = self.customBehaviourData.GetFieldInt("entityType", 0)
@@ -79,28 +80,40 @@ function OnTick()
     self.animator.GoTo(self.GetDamageFrame(self.data.maxHitPoints, self.hitPoints, self.animator.totalFrames))
     self.HandleDamageEffects(self.animator.currentFrame, lastFrame)
 
-    if self.lifetime > hangtime then
-        focusX = -1000
-        if self.position.x < -200 then self.Deactivate() end
+    if self.lifetime > hangTime then
+        if leaveDirection == "up" then
+            focusY = 400
+            if self.position.y > 200 then self.Deactivate() end
+        elseif leaveDirection == "down" then
+            focusY = -1000
+            if self.position.y < -800 then self.Deactivate() end
+        elseif leaveDirection == "right" then
+            focusX = 1400
+            if self.position.x > 1000 then self.Deactivate() end
+        else
+            focusX = -1000
+            if self.position.x < -200 then self.Deactivate() end
+        end
     end
 end
 
 function OnKill()
     if fruitSets ~= nil then
-        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x, self.worldPosition.y, fruitSets[i]) end
+        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x + fruitOffX, self.worldPosition.y + fruitOffY, fruitSets[i]) end
     end
-    if entityType == 1 then
-        self.SpawnShipShards(80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6)
-        self.SpawnShipDebris(4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6)
-    else
-        self.SpawnShipShards(40, -9, 3, -15, 5, 0, 0, 2, 2, 2, 2)
-        self.SpawnShipDebris(4, -9, 3, -15, 5, 0, 0, 2, 4, 2, 4)
+    if self.customBehaviourData.HasField("shipShardsData") then
+        local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
+        self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
+    end
+    if self.customBehaviourData.HasField("shipDebrisData") then
+        local d = self.customBehaviourData.GetFieldFloatArray("shipDebrisData")
+        self.SpawnShipDebris(d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
     end
 end
 
 function CanFire()
-    if entityType == 2 then
-        if self.lifetime > firstShotDelay and self.lifetime < hangtime + 200 then return self.lifetime % 500 < 450 end
+    if entityType == 1 then
+        if self.lifetime > firstShotDelay and self.lifetime < hangTime + 200 then return self.lifetime % 500 < 450 end
     else
         if self.lifetime > firstShotDelay then return self.position.x > 60 end
     end

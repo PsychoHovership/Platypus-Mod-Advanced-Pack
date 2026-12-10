@@ -4,19 +4,25 @@ local yAcceleration = 1
 local smokeTrailEntity
 local smokeTrailPosX
 local smokeTrailPosY
+local disableSmokeAtFrame
 local fruitSets = {}
+local fruitOffX
+local fruitOffY
 
 function OnInitialise()
     if self.customBehaviourData.HasField("fruitSets") then
         local f = self.customBehaviourData.GetFieldIntArray("fruitSets")
         for i = 1, #f do fruitSets[i] = f[i] or 0 end
     else fruitSets = nil end
+	fruitOffX = self.customBehaviourData.GetFieldFloat("fruitOffX", 0)
+	fruitOffY = self.customBehaviourData.GetFieldFloat("fruitOffY", 0)
 
 	mx = self.commandArgs.GetFieldFloat("mx", 5)
 	my = self.commandArgs.GetFieldFloat("my", 0)
     smokeTrailEntity = self.customBehaviourData.GetFieldString("smokeTrailEntity", "")
     smokeTrailPosX = self.customBehaviourData.GetFieldFloat("smokeTrailPosX", 0)
     smokeTrailPosY = self.customBehaviourData.GetFieldFloat("smokeTrailPosY", 0)
+    disableSmokeAtFrame = self.customBehaviourData.GetFieldInt("disableSmokeAtFrame", self.animator.totalFrames)
 end
 
 function OnTick()
@@ -37,7 +43,7 @@ function OnTick()
 	if my < -40 then yAcceleration = 2 end
 
 	-- Smoke ring every 26 frames when not retreating fast
-	if smokeTrailEntity ~= "" and self.lifetime % 26 == 0 and mx > -0.5 then
+	if smokeTrailEntity ~= "" and self.lifetime % 26 == 0 and mx > -0.5 and self.animator.currentFrame < disableSmokeAtFrame then
 		local smokeArgs = NewJSONObject()
         smokeArgs.AddFieldFloat("mx", 2)
         smokeArgs.AddFieldInt("layer", 1)
@@ -55,10 +61,16 @@ end
 
 function OnKill()
     if fruitSets ~= nil then
-        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x, self.worldPosition.y, fruitSets[i]) end
+        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x + fruitOffX, self.worldPosition.y + fruitOffY, fruitSets[i]) end
     end
-    self.SpawnShipShards(30, -14, 7, -22, 4, 0, 40, 2, 5, 2, 5)
-    self.SpawnShipDebris(4, -24, 15, -44, 9, 0, 40, 2, 5, 2, 5)
+    if self.customBehaviourData.HasField("shipShardsData") then
+        local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
+        self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
+    end
+    if self.customBehaviourData.HasField("shipDebrisData") then
+        local d = self.customBehaviourData.GetFieldFloatArray("shipDebrisData")
+        self.SpawnShipDebris(d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
+    end
 end
 
 function CanFire()

@@ -3,6 +3,7 @@ local smokeTrailCounter = 0
 local smokeTrailEntity
 local smokeTrailPosX
 local smokeTrailPosY
+local disableSmokeAtFrame
 local expertTurretEntity
 local expertTurretPosX
 local expertTurretPosY
@@ -12,6 +13,7 @@ function OnInitialise()
     smokeTrailEntity = self.customBehaviourData.GetFieldString("smokeTrailEntity", "")
     smokeTrailPosX = self.customBehaviourData.GetFieldFloat("smokeTrailPosX", 0)
     smokeTrailPosY = self.customBehaviourData.GetFieldFloat("smokeTrailPosY", 0)
+    disableSmokeAtFrame = self.customBehaviourData.GetFieldInt("disableSmokeAtFrame", self.animator.totalFrames)
     expertTurretEntity = self.customBehaviourData.GetFieldString("expertTurretEntity", "")
     expertTurretPosX = self.customBehaviourData.GetFieldFloat("expertTurretPosX", 0)
     expertTurretPosY = self.customBehaviourData.GetFieldFloat("expertTurretPosY", 0)
@@ -27,7 +29,7 @@ function OnTick()
     smokeTrailCounter = smokeTrailCounter + 1
     if smokeTrailCounter > 45 - mx * 10 and mx > -1 then
         smokeTrailCounter = 0
-        if smokeTrailEntity ~= "" then
+        if smokeTrailEntity ~= "" and self.animator.currentFrame < disableSmokeAtFrame then
             local smokeArgs = NewJSONObject()
             smokeArgs.AddFieldFloat("mx", 2)
             smokeArgs.AddFieldInt("layer", 1)
@@ -44,8 +46,14 @@ function OnTick()
 end
 
 function OnKill()
-    self.SpawnShipShards(80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6)
-    self.SpawnShipDebris(4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6)
+    if self.customBehaviourData.HasField("shipShardsData") then
+        local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
+        self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
+    end
+    if self.customBehaviourData.HasField("shipDebrisData") then
+        local d = self.customBehaviourData.GetFieldFloatArray("shipDebrisData")
+        self.SpawnShipDebris(d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
+    end
 end
 
 function CanFire()
