@@ -8,7 +8,7 @@
 
   // ########################### ││   B O S S E S  ││ ########################### //
 
-  // TO-DO: Expose car part sprites
+  // TO-DO: Expose car part sprites; update classic version of car
 
   {
     "name": "bossc_car_transport",
@@ -365,11 +365,51 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
-      "fireSFX": "s_laser",
+      "cartopSprite": "Sprites/Boss 1/transport top",
+      "cartopSortOrder": -2,
       "topOffsetX": 0,
-      "topOffsetY": -4.5,
-      "cartype": 0
+      "topOffsetY": -5.5,
+      "traySprite": "Sprites/Boss 1/tray",
+      "trayOffsetX": 0,
+      "trayOffsetY": -40,
+      "cartype": 0,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
+    "mainDebrisEntity": "debris_tan_1",
+    "secondaryDebrisEntity": "debris_tan_2",
+    "sortOrder": 9000,
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "maxHitPoints": 250,
+    "points": 1000,
+    "highlightPoints": true,
+    "primaryTargetValue": 1
+  },
+  {
+    "name": "boss_car_transport_expert",
+    "sprite": "empty",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_car",
+      "cartopSprite": "Sprites/Boss 1/transport top",
+      "cartopSortOrder": -2,
+      "topOffsetX": 0,
+      "topOffsetY": -5.5,
+      "traySprite": "Sprites/Boss 1/tray",
+      "trayOffsetX": 0,
+      "trayOffsetY": -40,
+      "cartype": 0,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
+    },
+    "turrets" : [
+      {
+        "turretEntity": "turretCarDoubleLaser",
+        "turretX": 0,
+        "turretY": 80
+      }
+    ],
     "mainDebrisEntity": "debris_tan_1",
     "secondaryDebrisEntity": "debris_tan_2",
     "sortOrder": 9000,
@@ -387,9 +427,16 @@
     "customBehaviourData": {
       "luaScript": "boss_car",
       "fireSFX": "s_laser",
+      "cartopSprite": "Sprites/Boss 1/war top",
+      "cartopSortOrder": -2,
       "topOffsetX": 0,
       "topOffsetY": -4.5,
-      "cartype": 1
+      "traySprite": "Sprites/Boss 1/tray",
+      "trayOffsetX": 0,
+      "trayOffsetY": -40,
+      "cartype": 1,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
@@ -407,11 +454,29 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
-      "fireSFX": "s_laser",
+      "cartopSprite": "Sprites/Boss 1/war top",
+      "cartopSortOrder": -2,
       "topOffsetX": 0,
       "topOffsetY": -4.5,
-      "cartype": 2
+      "traySprite": "Sprites/Boss 1/tray",
+      "trayOffsetX": 0,
+      "trayOffsetY": -40,
+      "cartype": 2,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
+    "turrets" : [
+      {
+        "turretEntity": "turretCarSingle",
+        "turretX": -42,
+        "turretY": 35
+      },
+      {
+        "turretEntity": "turretCarSingleSlower",
+        "turretX": 36,
+        "turretY": 35
+      }
+    ],
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
     "sortOrder": 9000,
@@ -428,10 +493,16 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
-      "fireSFX": "s_laser",
+      "cartopSprite": "Sprites/Boss 1/empty top",
+      "cartopSortOrder": 1,
       "topOffsetX": 0,
       "topOffsetY": -4.5,
-      "cartype": 3
+      "traySprite": "Sprites/Boss 1/tray",
+      "trayOffsetX": 0,
+      "trayOffsetY": -40,
+      "cartype": 3,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
@@ -449,19 +520,133 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
-      "fireSFX": "s_laser",
-      "topOffsetX": 0,
-      "topOffsetY": -4.5,
+      "fireSFX": "s_woosh",
+      "cartopSprite": "Sprites/Boss 1/front car",
+      "cartopSortOrder": -2,
       "frontCarTopOffsetX": 0,
       "frontCarTopOffsetY": 0,
-      "frontCarBackOffsetX": 10,
-      "frontCarBackOffsetY": -33,
-      "frontTurretOffsetX": -80,
-      "frontTurretOffsetY": -30,
+      "traySprite": "Sprites/Boss 1/front car back",
+      "trayOffsetX": 10,
+      "trayOffsetY": -33,
       "missileLauncherOffsetX": 0,
       "missileLauncherOffsetY": 87,
-      "cartype": 4
+      "cartype": 4,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
+    "turrets" : [
+      {
+        "turretEntity": "turretNastySingle",
+        "turretX": -20,
+        "turretY": 30
+      },
+      {
+        "turretEntity": "turretNastySingleSlower",
+        "turretX": -80,
+        "turretY": 30
+      }
+    ],
+    "mainDebrisEntity": "debris_red_1",
+    "secondaryDebrisEntity": "debris_red_2",
+    "sortOrder": 9000,
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "speedKillTimer": 6000,
+    "endKillTimerOnDeath": true,
+    "maxHitPoints": 2000,
+    "points": 2500,
+    "highlightPoints": true,
+    "primaryTargetValue": 1,
+    "damageEffects": [
+      {
+        "frame": 5,
+        "shards": [
+          {
+            "entity": "debris_red_1",
+            "x": -130,
+            "y": 20,
+            "mx": -2,
+            "my": -6,
+            "frame": 9,
+            "type": 1
+          },
+          {
+            "entity": "debris_red_1",
+            "x": 140,
+            "y": 0,
+            "mx": 2,
+            "my": -6,
+            "frame": 9,
+            "type": 2
+          },
+          {
+            "entity": "debris_red_2",
+            "x": 60,
+            "y": 20,
+            "mx": 1,
+            "my": -6,
+            "frame": 9,
+            "type": 2
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "shards": [
+          {
+            "entity": "debris_red_2",
+            "x": 0,
+            "y": 0,
+            "mx": 0,
+            "my": -6,
+            "frame": 9,
+            "type": 1
+          },
+          {
+            "entity": "debris_red_2",
+            "x": 0,
+            "y": -60,
+            "mx": 0,
+            "my": -6,
+            "frame": 9,
+            "type": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "boss_car_front_expert",
+    "sprite": "empty",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_car",
+      "fireSFX": "s_woosh",
+      "cartopSprite": "Sprites/Boss 1/front car",
+      "cartopSortOrder": -2,
+      "frontCarTopOffsetX": 0,
+      "frontCarTopOffsetY": 0,
+      "traySprite": "Sprites/Boss 1/front car back",
+      "trayOffsetX": 10,
+      "trayOffsetY": -33,
+      "missileLauncherOffsetX": 0,
+      "missileLauncherOffsetY": 87,
+      "cartype": 4,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
+    },
+    "turrets" : [
+      {
+        "turretEntity": "turretNastySingle",
+        "turretX": -20,
+        "turretY": 30
+      },
+      {
+        "turretEntity": "carTurret",
+        "turretX": -80,
+        "turretY": 30
+      }
+    ],
     "mainDebrisEntity": "debris_red_1",
     "secondaryDebrisEntity": "debris_red_2",
     "sortOrder": 9000,

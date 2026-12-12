@@ -8,23 +8,23 @@ local spawnedNextCarriage = false
 local nextCarriageDestroyed = false
 local linkFrame = 0
 local barrelY = 0
-local carsprite = 0
 local mx = 0
 local bonus = 0
 local firewait = 0
 local barreloff = 0
 
+local cartopSprite
+local cartopSortOrder
 local topOffsetX = 0
 local topOffsetY = 0
 local frontCarTopOffsetX = 0
 local frontCarTopOffsetY = 0
-local frontCarBackOffsetX = 0
-local frontCarBackOffsetY = 0
-local frontTurretOffsetX = 0
-local frontTurretOffsetY = 0
+local traySprite
+local trayOffsetX = 0
+local trayOffsetY = 0
 local missileLauncherOffsetX = 0
 local missileLauncherOffsetY = 0
-local fireSFX = "s_laser"
+local fireSFX
 
 local suspensionLeftAnimator
 local suspensionRightAnimator
@@ -45,9 +45,6 @@ local bigGunCollider = nil
 local missileCollider = nil
 local bigBarrelCollider = nil
 
-local tray_im = "Sprites/Boss 1/tray"
-local empty_im = "Sprites/Boss 1/empty top"
-local tray_front_im = "Sprites/Boss 1/front car back"
 local suspension_im = "Sprites/Boss 1/suspension"
 local miss_im = "Sprites/Boss 1/missile hatch"
 local wheel_im = "Sprites/Boss 1/wheel"
@@ -68,14 +65,15 @@ function OnInitialise()
     barrelY = 0
     barreloff = 0
 
+    cartopSprite = self.customBehaviourData.GetFieldString("cartopSprite", "Sprites/Boss 1/empty top")
+    cartopSortOrder = self.customBehaviourData.GetFieldInt("cartopSortOrder", 1)
     topOffsetX = self.customBehaviourData.GetFieldFloat("topOffsetX", 0)
     topOffsetY = self.customBehaviourData.GetFieldFloat("topOffsetY", 0)
     frontCarTopOffsetX = self.customBehaviourData.GetFieldFloat("frontCarTopOffsetX", 0)
     frontCarTopOffsetY = self.customBehaviourData.GetFieldFloat("frontCarTopOffsetY", 0)
-    frontCarBackOffsetX = self.customBehaviourData.GetFieldFloat("frontCarBackOffsetX", 0)
-    frontCarBackOffsetY = self.customBehaviourData.GetFieldFloat("frontCarBackOffsetY", 0)
-    frontTurretOffsetX = self.customBehaviourData.GetFieldFloat("frontTurretOffsetX", 0)
-    frontTurretOffsetY = self.customBehaviourData.GetFieldFloat("frontTurretOffsetY", 0)
+    traySprite = self.customBehaviourData.GetFieldString("traySprite", "Sprites/Boss 1/tray")
+    trayOffsetX = self.customBehaviourData.GetFieldFloat("trayOffsetX", 0)
+    trayOffsetY = self.customBehaviourData.GetFieldFloat("trayOffsetY", 0)
     missileLauncherOffsetX = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetX", 0)
     missileLauncherOffsetY = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetY", 0)
     fireSFX = self.customBehaviourData.GetFieldString("fireSFX", "s_laser")
@@ -98,28 +96,8 @@ function OnInitialise()
         Globals.trainCounter = 0
     end
 
-    firewait = 500
-    carsprite = 1
+    firewait = self.customBehaviourData.GetFieldInt("firstShotDelay", 500)
     mx = 0.6
-    if cartype == 0 then carsprite = 0 end
-    if cartype == 4 then carsprite = 2 end
-    if cartype == 2 then
-        CreateTurret("turretCarSingle", -42, 35, self, math.floor(Globals.firewait * 1.67))
-        CreateTurret("turretCarSingleSlower", 36, 35, self, Globals.firewait)
-    end
-
-    if cartype == 4 then
-        if Globals.difficulty >= GameDifficulty.Hard then
-            CreateTurret("carTurret", frontTurretOffsetX, -frontTurretOffsetY, self, math.floor(Globals.firewait / 1.5))
-        else
-            CreateTurret("turretNastySingleSlower", frontTurretOffsetX, -frontTurretOffsetY, self, math.floor(Globals.firewait / 1.5))
-        end
-        CreateTurret("turretNastySingle", frontTurretOffsetX + 60, -frontTurretOffsetY, self, Globals.firewait)
-    end
-
-    if cartype == 0 and Globals.difficulty >= GameDifficulty.Hard then
-        CreateTurret("turretCarDoubleLaser", 0, 80, self, math.floor(Globals.firewait / 1.2))
-    end
 
     SetupVisuals()
     SetupColliders()
@@ -132,13 +110,8 @@ end
 function SetupVisuals()
     linkAnimator = self.SpawnAttachedSpriteAnimator(link_im, -7)
 
-    if cartype ~= 4 then
-        trayAnimator = self.SpawnAttachedSpriteAnimator(tray_im, -6)
-        trayAnimator.position = {x=0, y=-40}
-    else
-        trayAnimator = self.SpawnAttachedSpriteAnimator(tray_front_im, -6)
-        trayAnimator.position = {x=frontCarBackOffsetX, y=frontCarBackOffsetY}
-    end
+    trayAnimator = self.SpawnAttachedSpriteAnimator(traySprite, -6)
+    trayAnimator.position = {x=trayOffsetX, y=trayOffsetY}
 
     suspensionLeftAnimator = self.SpawnAttachedSpriteAnimator(suspension_im, -5)
     suspensionLeftAnimator.position = {x=-50, y=-55}
@@ -152,20 +125,12 @@ function SetupVisuals()
         bigGunAnimator.position = {x=-3, y=71 + 15}
     end
 
-    if cartype ~= 3 then
-        cartopAnimator = self.SpawnAttachedSpriteAnimator(GetCartopIm(carsprite), -2)
-
-        if cartype ~= 4 then
-            cartopAnimator.position = {x=topOffsetX, y=topOffsetY - 5 + GetSpriteDimensions(GetCartopIm(carsprite), 0).y / 2.0}
-        else
-            cartopAnimator.position = {x=frontCarTopOffsetX, y=frontCarTopOffsetY}
-        end
+    cartopAnimator = self.SpawnAttachedSpriteAnimator(cartopSprite, cartopSortOrder)
+    if cartype ~= 4 then
+        cartopAnimator.position = {x=topOffsetX, y=topOffsetY - 5 + GetSpriteDimensions(cartopSprite, 0).y / 2}
     else
-        cartopAnimator = self.SpawnAttachedSpriteAnimator(empty_im, 1)
-        cartopAnimator.position = {x=0, y=-3}
-    end
+        cartopAnimator.position = {x=frontCarTopOffsetX, y=frontCarTopOffsetY}
 
-    if cartype == 4 then
         missileAnimator = self.SpawnAttachedSpriteAnimator(miss_im, -2)
         missileAnimator.position = {x=missileLauncherOffsetX, y=missileLauncherOffsetY}
     end
@@ -217,7 +182,7 @@ function OnTick()
 
     -- Half Height Cart with cannon
     if cartype == 1 then
-        if barreloff > 0 then barreloff = barreloff - 1; end
+        if barreloff > 0 then barreloff = barreloff - 1 end
         if firewait > 0 then firewait = firewait - 1 end
         if firewait == 0 then
             firewait = 150
@@ -260,10 +225,10 @@ function OnTick()
         SpawnNextCart(800)
     end
 
-    wheelFrame = wheelFrame + math.max(1, Round((2.7 - mx) / 3.0))
-    wheelFrame = wheelFrame % 17
-    wheelLeftAnimator.GoTo(wheelFrame / 5)
-    wheelRightAnimator.GoTo(wheelFrame / 5)
+    wheelFrame = wheelFrame + math.max(0, (2.5 - mx) / 2)
+    wheelFrame = wheelFrame % 160
+    wheelLeftAnimator.GoTo(math.floor(wheelFrame / 5))
+    wheelRightAnimator.GoTo(math.floor(wheelFrame / 5))
 
     wheelLeftY = Clamp(-GetHillOffset(self.worldPosition.x - 50), -20, 19)
     wheelRightY = Clamp(-GetHillOffset(self.worldPosition.x + 50), -20, 19)
@@ -328,10 +293,6 @@ function OnTick()
 end
 
 function OnKill()
-    if cartype == 4 and self.data.endKillTimerOnDeath then
-        self.EndKillTimer();
-    end
-
     CreateExplosion(self.worldPosition.x - 50, self.worldPosition.y + 20, "explosionBig");
     CreateExplosion(self.worldPosition.x + 50, self.worldPosition.y + 20, "explosionBig");
 
@@ -403,14 +364,6 @@ function IsKilledManually()
     return true
 end
 
-function GetCartopIm(index)
-    -- Could be smarter, but no point. No simple switch statements in lua
-    if index == 0 then return "Sprites/Boss 1/transport top"
-    elseif index == 1 then return "Sprites/Boss 1/war top"
-    elseif index == 2 then return "Sprites/Boss 1/front car"
-    else return "Sprites/Boss 1/transport top" end
-end
-
 -- This function is originally part of BouncyWheelBehaviour as a global, but we can't access it here, so we just redefine it for simplicity
 function GetHillOffset(xx)
     local tmp =
@@ -448,7 +401,7 @@ function CreateHomingMissile(x, y, angle)
     args.AddFieldInt("currentAngle", -angle)
     args.AddFieldInt("homingDelay", 30)
 
-    PlaySound("s_woosh")
+    PlaySound(fireSFX)
     SpawnEntityWorld("homingMissile", {x=x, y=y}, args)
 end
 
