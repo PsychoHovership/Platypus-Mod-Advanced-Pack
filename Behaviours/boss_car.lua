@@ -17,8 +17,6 @@ local cartopSprite
 local cartopSortOrder
 local topOffsetX = 0
 local topOffsetY = 0
-local frontCarTopOffsetX = 0
-local frontCarTopOffsetY = 0
 local traySprite
 local trayOffsetX = 0
 local trayOffsetY = 0
@@ -69,8 +67,6 @@ function OnInitialise()
     cartopSortOrder = self.customBehaviourData.GetFieldInt("cartopSortOrder", 1)
     topOffsetX = self.customBehaviourData.GetFieldFloat("topOffsetX", 0)
     topOffsetY = self.customBehaviourData.GetFieldFloat("topOffsetY", 0)
-    frontCarTopOffsetX = self.customBehaviourData.GetFieldFloat("frontCarTopOffsetX", 0)
-    frontCarTopOffsetY = self.customBehaviourData.GetFieldFloat("frontCarTopOffsetY", 0)
     traySprite = self.customBehaviourData.GetFieldString("traySprite", "Sprites/Boss 1/tray")
     trayOffsetX = self.customBehaviourData.GetFieldFloat("trayOffsetX", 0)
     trayOffsetY = self.customBehaviourData.GetFieldFloat("trayOffsetY", 0)
@@ -126,11 +122,9 @@ function SetupVisuals()
     end
 
     cartopAnimator = self.SpawnAttachedSpriteAnimator(cartopSprite, cartopSortOrder)
-    if cartype ~= 4 then
-        cartopAnimator.position = {x=topOffsetX, y=topOffsetY - 5 + GetSpriteDimensions(cartopSprite, 0).y / 2}
-    else
-        cartopAnimator.position = {x=frontCarTopOffsetX, y=frontCarTopOffsetY}
+    cartopAnimator.position = {x=topOffsetX, y=topOffsetY - 5 + GetSpriteDimensions(cartopSprite, 0).y / 2}
 
+    if cartype == 4 then
         missileAnimator = self.SpawnAttachedSpriteAnimator(miss_im, -2)
         missileAnimator.position = {x=missileLauncherOffsetX, y=missileLauncherOffsetY}
     end

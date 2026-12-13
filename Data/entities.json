@@ -523,8 +523,8 @@
       "fireSFX": "s_woosh",
       "cartopSprite": "Sprites/Boss 1/front car",
       "cartopSortOrder": -2,
-      "frontCarTopOffsetX": 0,
-      "frontCarTopOffsetY": 0,
+      "topOffsetX": 0,
+      "topOffsetY": -58,
       "traySprite": "Sprites/Boss 1/front car back",
       "trayOffsetX": 10,
       "trayOffsetY": -33,
@@ -1245,12 +1245,62 @@
     "secondaryTargetValue": 1
   },
   {
-    "name": "enemy_blackFish",
+    "name": "enemy_blackfishfighter",
     "sprite": "Sprites/Enemies/fish fighter black",
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "enemy_fishfighter",
-      "fireSFX": "s_laser"
+      "bulletCount": [1, 1, 1, 1, 1],
+      "bulletSpeed": [8, 8, 8, 8, 8],
+      "bulletEntity": "enemyshot_laser",
+      "bulletOriginOffset": 42,
+      "bulletSpawnDistance": 0,
+      "bulletSpreadAngle": 20,
+      "ignoreEnemyShotSpeed": true,
+      "fireSFX": "s_laser",
+      "firePattern": {
+        "veryEasy": [ 99999 ],
+        "easy": [ 99999 ],
+        "normal": [ 99999 ],
+        "hard": [ 99999 ],
+        "nasty": [ 99999 ]
+      },
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
+    },
+    "explosionEntity": "explosionSmall",
+    "explosionX": 0,
+    "explosionY": 0,
+    "sortOrder": 10000,
+    "maxHitPoints": 1,
+    "speed": 5,
+    "isEnemy": true,
+    "deathBulletEntity": "deathBullet",
+    "highlightPoints": false,
+    "points": 20,
+    "secondaryTargetValue": 1
+  },
+  {
+    "name": "enemy_orangefishfighter",
+    "sprite": "Sprites/Enemies/fish fighter orange",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_fishfighter",
+      "bulletCount": [1, 1, 1, 1, 1],
+      "bulletSpeed": [8, 8, 8, 8, 8],
+      "bulletEntity": "enemyshot_laser",
+      "bulletOriginOffset": 42,
+      "bulletSpawnDistance": 0,
+      "bulletSpreadAngle": 20,
+      "ignoreEnemyShotSpeed": true,
+      "fireSFX": "s_laser",
+      "firePattern": {
+        "veryEasy": [ 99999 ],
+        "easy": [ 99999 ],
+        "normal": [ 99999 ],
+        "hard": [ 99999 ],
+        "nasty": [ 99999 ]
+      },
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
     },
     "explosionEntity": "explosionSmall",
     "explosionX": 0,
