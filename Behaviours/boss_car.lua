@@ -1,4 +1,4 @@
-local cartype = 0
+local isFront = false
 local wheelFrame = 0
 local wheelLeftY = 0
 local wheelRightY = 0
@@ -10,8 +10,9 @@ local linkFrame = 0
 local barrelY = 0
 local mx = 0
 local bonus = 0
-local firewait = 0
-local barreloff = 0
+local firstShotDelay
+local firingRangeMin
+local firingRangeMax
 
 local cartopSprite
 local cartopSortOrder
@@ -22,6 +23,7 @@ local trayOffsetX = 0
 local trayOffsetY = 0
 local missileLauncherOffsetX = 0
 local missileLauncherOffsetY = 0
+local missileLaunchTimer
 local fireSFX
 
 local suspensionLeftAnimator
@@ -46,8 +48,6 @@ local bigBarrelCollider = nil
 local suspension_im = "Sprites/Boss 1/suspension"
 local miss_im = "Sprites/Boss 1/missile hatch"
 local wheel_im = "Sprites/Boss 1/wheel"
-local big_gun_im = "Sprites/Boss 1/big gun"
-local bigBarrel_im = "Sprites/Boss 1/big barrel"
 local link_im = "Sprites/Boss 1/link"
 
 function OnInitialise()
@@ -61,7 +61,6 @@ function OnInitialise()
     nextCarriageDestroyed = false
     linkFrame = 0
     barrelY = 0
-    barreloff = 0
 
     cartopSprite = self.customBehaviourData.GetFieldString("cartopSprite", "Sprites/Boss 1/empty top")
     cartopSortOrder = self.customBehaviourData.GetFieldInt("cartopSortOrder", 1)
@@ -72,9 +71,9 @@ function OnInitialise()
     trayOffsetY = self.customBehaviourData.GetFieldFloat("trayOffsetY", 0)
     missileLauncherOffsetX = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetX", 0)
     missileLauncherOffsetY = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetY", 0)
+    missileLaunchTimer = self.customBehaviourData.GetFieldInt("missileLaunchTimer", 500)
     fireSFX = self.customBehaviourData.GetFieldString("fireSFX", "s_laser")
-
-    cartype = self.customBehaviourData.GetFieldInt("cartype", 0)
+    isFront = self.customBehaviourData.GetFieldBool("isFront", false)
 
     -- The game uses a hard typed fields for most globals
     -- But we can read and write our own custom global data like so if we want to communicate between scripts
@@ -84,7 +83,7 @@ function OnInitialise()
     self.sortingGroup.SetSortingOrder(self.data.sortOrder + Globals.trainCounter)
 
     -- Predamage the boss
-    if cartype ~= 4 then self.hitPoints = (self.hitPoints/2) + 150 end
+    if not isFront then self.hitPoints = (self.hitPoints/2) + 150 end
     if Globals.difficulty >= GameDifficulty.Hard then self.hitPoints = self.hitPoints + 100 end
 
     Globals.trainCounter = Globals.trainCounter + 1
@@ -92,7 +91,15 @@ function OnInitialise()
         Globals.trainCounter = 0
     end
 
-    firewait = self.customBehaviourData.GetFieldInt("firstShotDelay", 500)
+    firstShotDelay = self.customBehaviourData.GetFieldInt("firstShotDelay", 300)
+    if self.customBehaviourData.HasField("firingRange") then
+        local f = self.customBehaviourData.GetFieldFloatArray("firingRange")
+        firingRangeMin = f[1]
+        firingRangeMax = f[2]
+    else
+        firingRangeMin = 40
+        firingRangeMax = 750
+    end
     mx = 0.6
 
     SetupVisuals()
@@ -115,16 +122,10 @@ function SetupVisuals()
     suspensionRightAnimator = self.SpawnAttachedSpriteAnimator(suspension_im, -5)
     suspensionRightAnimator.position = {x=50, y=-55}
 
-    if cartype == 1 then
-        bigBarrelAnimator = self.SpawnAttachedSpriteAnimator(bigBarrel_im, -4)
-        bigGunAnimator = self.SpawnAttachedSpriteAnimator(big_gun_im, -2)
-        bigGunAnimator.position = {x=-3, y=71 + 15}
-    end
-
     cartopAnimator = self.SpawnAttachedSpriteAnimator(cartopSprite, cartopSortOrder)
     cartopAnimator.position = {x=topOffsetX, y=topOffsetY - 5 + GetSpriteDimensions(cartopSprite, 0).y / 2}
 
-    if cartype == 4 then
+    if isFront then
         missileAnimator = self.SpawnAttachedSpriteAnimator(miss_im, -2)
         missileAnimator.position = {x=missileLauncherOffsetX, y=missileLauncherOffsetY}
     end
@@ -174,37 +175,22 @@ function OnTick()
     if missileCollider ~= nil then self.CheckCollision(missileCollider) end
     if bigBarrelCollider ~= nil then self.CheckCollision(bigBarrelCollider) end
 
-    -- Half Height Cart with cannon
-    if cartype == 1 then
-        if barreloff > 0 then barreloff = barreloff - 1 end
-        if firewait > 0 then firewait = firewait - 1 end
-        if firewait == 0 then
-            firewait = 150
-            barreloff = 20
-
-            for llp = 60, 120, 15 do
-                CreateBullet("enemyshot_car_cannon", self.worldPosition.x - 5, self.worldPosition.y + 125 + 15, math.cos(math.rad(llp)) * 4 - 0.5, math.sin(math.rad(llp)) * 9)
-                PlaySound(fireSFX)
-            end
-        end
-    end
-
     -- Front Cart
-    if cartype == 4 then
-        if (firewait > 0) then firewait = firewait - 1 end
+    if isFront then
+        if missileLaunchTimer > 0 then missileLaunchTimer = missileLaunchTimer - 1 end
         local hatchFrame = 3
-        if firewait < 20 or firewait > 90 then hatchFrame = 4 end
-        if firewait > 24 and firewait < 86 or firewait > 124 then hatchFrame = 2 end
-        if firewait > 27 and firewait < 83 or firewait > 127 then hatchFrame = 1 end
-        if firewait > 30 and firewait < 80 or firewait > 130 then hatchFrame = 0 end
+        if missileLaunchTimer < 20 or missileLaunchTimer > 90 then hatchFrame = 4 end
+        if missileLaunchTimer > 24 and missileLaunchTimer < 86 or missileLaunchTimer > 124 then hatchFrame = 2 end
+        if missileLaunchTimer > 27 and missileLaunchTimer < 83 or missileLaunchTimer > 127 then hatchFrame = 1 end
+        if missileLaunchTimer > 30 and missileLaunchTimer < 80 or missileLaunchTimer > 130 then hatchFrame = 0 end
 
         -- Extra missile for harder difficulties
-        if Globals.difficulty >= GameDifficulty.Hard and firewait == 20 then
+        if Globals.difficulty >= GameDifficulty.Hard and missileLaunchTimer == 20 then
             CreateHomingMissile(self.worldPosition.x + 60, self.worldPosition.y + 76, 40 + math.floor(mx * 5))
         end
 
-        if firewait == 0 then
-            firewait = 120
+        if missileLaunchTimer == 0 then
+            missileLaunchTimer = 120
             CreateHomingMissile(self.worldPosition.x + 60, self.worldPosition.y + 76, 40 + math.floor(mx * 5))
         end
 
@@ -215,7 +201,7 @@ function OnTick()
         nextCarriage = GetEntity(nextCarriageID);
     end
 
-    if self.position.x <= 540+100 and (not spawnedNextCarriage) and cartype ~= 4 then
+    if self.position.x <= 540+100 and (not spawnedNextCarriage) and not isFront then
         SpawnNextCart(800)
     end
 
@@ -240,8 +226,8 @@ function OnTick()
     suspensionRightAnimator.GoTo(suspensionRightFrame);
 
     linkFrame = 1000
-    if cartype == 4 and self.position.x < 300 then mx = mx - 0.01 end
-    if cartype == 4 and self.position.x > 300 and mx < 2.7 then mx = mx + 0.01 end
+    if isFront and self.position.x < 300 then mx = mx - 0.01 end
+    if isFront and self.position.x > 300 and mx < 2.7 then mx = mx + 0.01 end
 
     if nextCarriage ~= nil and not nextCarriageDestroyed then
         mx = -nextCarriage.movement.x;
@@ -259,7 +245,7 @@ function OnTick()
 
         nextCarriageDestroyed = nextCarriage.hitPoints <= 0 or nextCarriage.position.x < -150;
     else
-        if self.position.x < 540 and mx < 2.7 and cartype ~= 4 then mx = mx + 0.02 end
+        if self.position.x < 540 and mx < 2.7 and not isFront then mx = mx + 0.02 end
     end
 
     if cartopAnimator ~= nil then
@@ -272,8 +258,8 @@ function OnTick()
     -- self.movement.x = -mx
     -- self.movement.y = targetY - self.position.y
     self.movement = {x=-mx, y=targetY - self.position.y, z=0}
-    if (self.position.x < -150-100 and cartype ~= 4) or self.hitPoints <= 0 then
-        if self.position.x >= 540+100 and (not spawnedNextCarriage) and cartype ~= 4 then
+    if (self.position.x < -150-100 and not isFront) or self.hitPoints <= 0 then
+        if self.position.x >= 540+100 and (not spawnedNextCarriage) and not isFront then
             SpawnNextCart(self.worldPosition.x + 260);
         end
 
@@ -287,8 +273,8 @@ function OnTick()
 end
 
 function OnKill()
-    CreateExplosion(self.worldPosition.x - 50, self.worldPosition.y + 20, "explosionBig");
-    CreateExplosion(self.worldPosition.x + 50, self.worldPosition.y + 20, "explosionBig");
+    SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y + 20 })
+    SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y + 20 })
 
     if self.customBehaviourData.HasField("shipShardsData") then
         local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
@@ -322,10 +308,6 @@ function OnRender()
     linkAnimator.enabled = linkFrame ~= 1000
     linkAnimator.position = {x=130, y=-480 - barrelY - 35}
 
-    if cartype == 1 then
-        bigBarrelAnimator.position = {x=-3, y=103 + 15 - barreloff}
-    end
-
     wheelLeftAnimator.position = {x=-50, y=-self.position.y - 560 + wheelLeftY}
     wheelRightAnimator.position = {x=50, y=-self.position.y - 560 + wheelRightY}
 end
@@ -333,7 +315,7 @@ end
 function OnHitByBullet(bulletEntity)
     local damage = bulletEntity.BulletConsume(self);
 
-    if cartype ~= 4 then
+    if not isFront then
         damage = damage * Lerp(0.2, 1.0, self.lifetime / 1000)
     end
 
@@ -342,7 +324,7 @@ function OnHitByBullet(bulletEntity)
 end
 
 function CanFire()
-    return self.position.x < 750 and self.position.x > 40 and self.lifetime > 300
+    return self.position.x > firingRangeMin and self.position.x < firingRangeMax and self.lifetime > firstShotDelay
 end
 
 function HasCollision()
@@ -377,18 +359,6 @@ function CreateBouncyWheelBehaviour(_x, _y, _mx, _my)
     return SpawnEntityWorld("bouncyWheel", {x=_x, y=_y}, args)
 end
 
-function CreateExplosion(x, y, entity)
-    Globals.isPassiveResistance = false -- Unexpected side effect
-
-    -- "Huge" is the only off centered explosion
-    -- We hack the position up to keep perceived positions unchanged when switching between explosions (technical debt)
-    if type == "explosionHuge" then
-        y = y + 150;
-    end
-
-    SpawnEntityWorld(entity, { x=x, y=y }, nil);
-end
-
 function CreateHomingMissile(x, y, angle)
     local args = NewJSONObject()
     args.AddFieldInt("var5", RandRange(0, 360))
@@ -397,12 +367,4 @@ function CreateHomingMissile(x, y, angle)
 
     PlaySound(fireSFX)
     SpawnEntityWorld("homingMissile", {x=x, y=y}, args)
-end
-
-function CreateBullet(entity, _x, _y, _mx, _my)
-    local args = NewJSONObject()
-    args.AddFieldFloat("mx", _mx)
-    args.AddFieldFloat("my", _my)
-
-    SpawnEntityWorld(entity, {x=_x, y=_y}, args)
 end

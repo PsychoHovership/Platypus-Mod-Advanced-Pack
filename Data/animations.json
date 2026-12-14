@@ -45,5 +45,11 @@
     "matDayCycleMultiplier": 0.5,
     "rows": 2,
     "columns": 4
+  },
+  {
+    "sprite": "Sprites/Boss 1/big gun top",
+    "generateColliders": true,
+    "columns": 1,
+    "rows": 7
   }
 ]

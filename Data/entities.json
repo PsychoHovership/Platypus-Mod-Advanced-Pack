@@ -8,7 +8,7 @@
 
   // ########################### ││   B O S S E S  ││ ########################### //
 
-  // TO-DO: Expose car part sprites; update classic version of car
+  // TO-DO: Expose car wheel, suspension, and link sprites; decouple car missile turret; update classic version of car
 
   {
     "name": "bossc_car_transport",
@@ -365,6 +365,7 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
+      "isFront": false,
       "cartopSprite": "Sprites/Boss 1/transport top",
       "cartopSortOrder": -2,
       "topOffsetX": 0,
@@ -372,7 +373,8 @@
       "traySprite": "Sprites/Boss 1/tray",
       "trayOffsetX": 0,
       "trayOffsetY": -40,
-      "cartype": 0,
+      "firstShotDelay": 300,
+      "firingRange": [40, 750],
       "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
       "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
@@ -392,6 +394,7 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
+      "isFront": false,
       "cartopSprite": "Sprites/Boss 1/transport top",
       "cartopSortOrder": -2,
       "topOffsetX": 0,
@@ -399,7 +402,8 @@
       "traySprite": "Sprites/Boss 1/tray",
       "trayOffsetX": 0,
       "trayOffsetY": -40,
-      "cartype": 0,
+      "firstShotDelay": 300,
+      "firingRange": [40, 750],
       "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
       "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
@@ -426,18 +430,26 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
-      "fireSFX": "s_laser",
-      "cartopSprite": "Sprites/Boss 1/war top",
+      "isFront": false,
+      "cartopSprite": "Sprites/Boss 1/big gun top",
       "cartopSortOrder": -2,
       "topOffsetX": 0,
       "topOffsetY": -4.5,
       "traySprite": "Sprites/Boss 1/tray",
       "trayOffsetX": 0,
       "trayOffsetY": -40,
-      "cartype": 1,
+      "firstShotDelay": 499,
+      "firingRange": [-600, 1200],
       "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
       "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
+    "turrets": [
+      {
+        "turretEntity": "gun_car_cannon",
+        "turretX": -3,
+        "turretY": 118
+      }
+    ],
     "mainDebrisEntity": "debris_grey_1",
     "secondaryDebrisEntity": "debris_grey_2",
     "sortOrder": 9000,
@@ -454,6 +466,7 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
+      "isFront": false,
       "cartopSprite": "Sprites/Boss 1/war top",
       "cartopSortOrder": -2,
       "topOffsetX": 0,
@@ -461,7 +474,8 @@
       "traySprite": "Sprites/Boss 1/tray",
       "trayOffsetX": 0,
       "trayOffsetY": -40,
-      "cartype": 2,
+      "firstShotDelay": 300,
+      "firingRange": [40, 750],
       "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
       "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
@@ -493,6 +507,7 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
+      "isFront": false,
       "cartopSprite": "Sprites/Boss 1/empty top",
       "cartopSortOrder": 1,
       "topOffsetX": 0,
@@ -500,7 +515,8 @@
       "traySprite": "Sprites/Boss 1/tray",
       "trayOffsetX": 0,
       "trayOffsetY": -40,
-      "cartype": 3,
+      "firstShotDelay": 300,
+      "firingRange": [40, 750],
       "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
       "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
@@ -520,6 +536,7 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
+      "isFront": true,
       "fireSFX": "s_woosh",
       "cartopSprite": "Sprites/Boss 1/front car",
       "cartopSortOrder": -2,
@@ -528,9 +545,11 @@
       "traySprite": "Sprites/Boss 1/front car back",
       "trayOffsetX": 10,
       "trayOffsetY": -33,
+      "firstShotDelay": 300,
+      "firingRange": [40, 750],
       "missileLauncherOffsetX": 0,
       "missileLauncherOffsetY": 87,
-      "cartype": 4,
+      "missileLaunchTimer": 500,
       "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
       "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
@@ -621,17 +640,20 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript": "boss_car",
+      "isFront": true,
       "fireSFX": "s_woosh",
       "cartopSprite": "Sprites/Boss 1/front car",
       "cartopSortOrder": -2,
-      "frontCarTopOffsetX": 0,
-      "frontCarTopOffsetY": 0,
+      "topOffsetX": 0,
+      "topOffsetY": -58,
       "traySprite": "Sprites/Boss 1/front car back",
       "trayOffsetX": 10,
       "trayOffsetY": -33,
+      "firstShotDelay": 300,
+      "firingRange": [40, 750],
       "missileLauncherOffsetX": 0,
       "missileLauncherOffsetY": 87,
-      "cartype": 4,
+      "missileLaunchTimer": 500,
       "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
       "shipDebrisData": [40, -14, 8, -32, 5, 0, 40, 2, 6, 2, 6]
     },
@@ -4243,6 +4265,47 @@
       },
       "xMovement": -0.5,
       "yStrength": 2.5,
+      "fireSFX": "s_laser",
+      "firePattern": {
+        "veryEasy": [ 150 ],
+        "easy": [ 150 ],
+        "normal": [ 150 ],
+        "hard": [ 150 ],
+        "nasty": [ 150 ]
+      }
+    },
+    "sortOrder": -100
+  },
+  {
+    "name": "gun_car_cannon",
+    "sprite": "Sprites/Boss 1/big barrel",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "gun_cannon",
+      "turretData": {
+        "bulletCount": {
+          "veryEasy": 5,
+          "easy": 5,
+          "normal": 5,
+          "hard": 5,
+          "nasty": 5
+        },
+        "bulletSpawnDistance": 0,
+        "bulletOriginOffX": -2,
+        "bulletOriginOffY": 22,
+        "bulletSpeed": {
+          "veryEasy": 4,
+          "easy": 4,
+          "normal": 4,
+          "hard": 4,
+          "nasty": 4
+        },
+        "bulletSpreadAngle": 60,
+        "bulletEntity": "enemyshot_car_cannon"
+      },
+      "xMovement": -0.5,
+      "yStrength": 5,
+      "recoil": 18,
       "fireSFX": "s_laser",
       "firePattern": {
         "veryEasy": [ 150 ],
