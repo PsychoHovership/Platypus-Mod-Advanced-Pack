@@ -1,4 +1,5 @@
 local isFront = false
+local isBoss = false
 local wheelFrame = 0
 local wheelLeftY = 0
 local wheelRightY = 0
@@ -13,6 +14,7 @@ local bonus = 0
 local firstShotDelay
 local firingRangeMin
 local firingRangeMax
+local terrainMultiplier
 
 local cartopSprite
 local cartopSortOrder
@@ -21,6 +23,12 @@ local topOffsetY = 0
 local traySprite
 local trayOffsetX = 0
 local trayOffsetY = 0
+local wheelSprite
+local wheelEntity
+local suspensionSprite
+local linkSprite
+local enableMissileLauncher = false
+local missileLauncherSprite
 local missileLauncherOffsetX = 0
 local missileLauncherOffsetY = 0
 local missileLaunchTimer
@@ -32,23 +40,14 @@ local wheelLeftAnimator
 local wheelRightAnimator
 local cartopAnimator
 local trayAnimator
-local bigGunAnimator
 local missileAnimator
 local linkAnimator
-local bigBarrelAnimator
 
 local wheelLeftCollider = nil
 local wheelRightCollider = nil
 local cartopCollider = nil
 local trayCollider = nil
-local bigGunCollider = nil
 local missileCollider = nil
-local bigBarrelCollider = nil
-
-local suspension_im = "Sprites/Boss 1/suspension"
-local miss_im = "Sprites/Boss 1/missile hatch"
-local wheel_im = "Sprites/Boss 1/wheel"
-local link_im = "Sprites/Boss 1/link"
 
 function OnInitialise()
     -- Reset all variables for now to avoid state corruption
@@ -62,6 +61,8 @@ function OnInitialise()
     linkFrame = 0
     barrelY = 0
 
+    isFront = self.customBehaviourData.GetFieldBool("isFront", false)
+    if isFront then isBoss = self.customBehaviourData.GetFieldBool("isBoss", false) end
     cartopSprite = self.customBehaviourData.GetFieldString("cartopSprite", "Sprites/Boss 1/empty top")
     cartopSortOrder = self.customBehaviourData.GetFieldInt("cartopSortOrder", 1)
     topOffsetX = self.customBehaviourData.GetFieldFloat("topOffsetX", 0)
@@ -69,11 +70,19 @@ function OnInitialise()
     traySprite = self.customBehaviourData.GetFieldString("traySprite", "Sprites/Boss 1/tray")
     trayOffsetX = self.customBehaviourData.GetFieldFloat("trayOffsetX", 0)
     trayOffsetY = self.customBehaviourData.GetFieldFloat("trayOffsetY", 0)
-    missileLauncherOffsetX = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetX", 0)
-    missileLauncherOffsetY = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetY", 0)
-    missileLaunchTimer = self.customBehaviourData.GetFieldInt("missileLaunchTimer", 500)
-    fireSFX = self.customBehaviourData.GetFieldString("fireSFX", "s_laser")
-    isFront = self.customBehaviourData.GetFieldBool("isFront", false)
+    wheelSprite = self.customBehaviourData.GetFieldString("wheelSprite", "Sprites/Boss 1/wheel")
+    wheelEntity = self.customBehaviourData.GetFieldString("wheelEntity", "bouncyWheel")
+    suspensionSprite = self.customBehaviourData.GetFieldString("suspensionSprite", "Sprites/Boss 1/suspension")
+    linkSprite = self.customBehaviourData.GetFieldString("linkSprite", "Sprites/Boss 1/link")
+
+    enableMissileLauncher = self.customBehaviourData.GetFieldBool("enableMissileLauncher", false)
+    if enableMissileLauncher then
+        missileLauncherSprite = self.customBehaviourData.GetFieldString("missileLauncherSprite", "Sprites/Boss 1/missile hatch")
+        missileLauncherOffsetX = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetX", 0)
+        missileLauncherOffsetY = self.customBehaviourData.GetFieldFloat("missileLauncherOffsetY", 0)
+        missileLaunchTimer = self.customBehaviourData.GetFieldInt("missileLaunchTimer", 500)
+        fireSFX = self.customBehaviourData.GetFieldString("fireSFX", "")
+    end
 
     -- The game uses a hard typed fields for most globals
     -- But we can read and write our own custom global data like so if we want to communicate between scripts
@@ -101,6 +110,7 @@ function OnInitialise()
         firingRangeMax = 750
     end
     mx = 0.6
+    terrainMultiplier = self.customBehaviourData.GetFieldFloat("terrainMultiplier", 0)
 
     SetupVisuals()
     SetupColliders()
@@ -111,27 +121,27 @@ function OnInitialise()
 end
 
 function SetupVisuals()
-    linkAnimator = self.SpawnAttachedSpriteAnimator(link_im, -7)
+    linkAnimator = self.SpawnAttachedSpriteAnimator(linkSprite, -7)
 
     trayAnimator = self.SpawnAttachedSpriteAnimator(traySprite, -6)
     trayAnimator.position = {x=trayOffsetX, y=trayOffsetY}
 
-    suspensionLeftAnimator = self.SpawnAttachedSpriteAnimator(suspension_im, -5)
+    suspensionLeftAnimator = self.SpawnAttachedSpriteAnimator(suspensionSprite, -5)
     suspensionLeftAnimator.position = {x=-50, y=-55}
 
-    suspensionRightAnimator = self.SpawnAttachedSpriteAnimator(suspension_im, -5)
+    suspensionRightAnimator = self.SpawnAttachedSpriteAnimator(suspensionSprite, -5)
     suspensionRightAnimator.position = {x=50, y=-55}
 
     cartopAnimator = self.SpawnAttachedSpriteAnimator(cartopSprite, cartopSortOrder)
     cartopAnimator.position = {x=topOffsetX, y=topOffsetY - 5 + GetSpriteDimensions(cartopSprite, 0).y / 2}
 
-    if isFront then
-        missileAnimator = self.SpawnAttachedSpriteAnimator(miss_im, -2)
+    if isFront and enableMissileLauncher then
+        missileAnimator = self.SpawnAttachedSpriteAnimator(missileLauncherSprite, -2)
         missileAnimator.position = {x=missileLauncherOffsetX, y=missileLauncherOffsetY}
     end
 
-    wheelLeftAnimator = self.SpawnAttachedSpriteAnimator(wheel_im, -1)
-    wheelRightAnimator = self.SpawnAttachedSpriteAnimator(wheel_im, -1)
+    wheelLeftAnimator = self.SpawnAttachedSpriteAnimator(wheelSprite, -1)
+    wheelRightAnimator = self.SpawnAttachedSpriteAnimator(wheelSprite, -1)
 end
 
 function SetupColliders()
@@ -151,17 +161,9 @@ function SetupColliders()
         trayCollider = trayAnimator.AddCollider()
         trayCollider.SetLogicLayerEnemy()
     end
-    if bigGunAnimator ~= nil then
-        bigGunCollider = bigGunAnimator.AddCollider()
-        bigGunCollider.SetLogicLayerEnemy()
-    end
     if missileAnimator ~= nil then
         missileCollider = missileAnimator.AddCollider()
         missileCollider.SetLogicLayerEnemy()
-    end
-    if bigBarrelAnimator ~= nil then
-        bigBarrelCollider = bigBarrelAnimator.AddCollider()
-        bigBarrelCollider.SetLogicLayerEnemy()
     end
 end
 
@@ -171,12 +173,10 @@ function OnTick()
     if wheelRightCollider ~= nil then self.CheckCollision(wheelRightCollider) end
     if cartopCollider ~= nil then self.CheckCollision(cartopCollider) end
     if trayCollider ~= nil then self.CheckCollision(trayCollider) end
-    if bigGunCollider ~= nil then self.CheckCollision(bigGunCollider) end
     if missileCollider ~= nil then self.CheckCollision(missileCollider) end
-    if bigBarrelCollider ~= nil then self.CheckCollision(bigBarrelCollider) end
 
     -- Front Cart
-    if isFront then
+    if isFront and enableMissileLauncher then
         if missileLaunchTimer > 0 then missileLaunchTimer = missileLaunchTimer - 1 end
         local hatchFrame = 3
         if missileLaunchTimer < 20 or missileLaunchTimer > 90 then hatchFrame = 4 end
@@ -210,8 +210,8 @@ function OnTick()
     wheelLeftAnimator.GoTo(math.floor(wheelFrame / 5))
     wheelRightAnimator.GoTo(math.floor(wheelFrame / 5))
 
-    wheelLeftY = Clamp(-GetHillOffset(self.worldPosition.x - 50), -20, 19)
-    wheelRightY = Clamp(-GetHillOffset(self.worldPosition.x + 50), -20, 19)
+    wheelLeftY = Clamp(-GetHillOffset(self.worldPosition.x - 50), -20, 19) * terrainMultiplier
+    wheelRightY = Clamp(-GetHillOffset(self.worldPosition.x + 50), -20, 19) * terrainMultiplier
 
     local suspensionLeftFrame = 0
     if -472 + wheelLeftY > self.position.y then suspensionLeftFrame = 1 end
@@ -226,8 +226,8 @@ function OnTick()
     suspensionRightAnimator.GoTo(suspensionRightFrame);
 
     linkFrame = 1000
-    if isFront and self.position.x < 300 then mx = mx - 0.01 end
-    if isFront and self.position.x > 300 and mx < 2.7 then mx = mx + 0.01 end
+    if isFront and isBoss and self.position.x < 300 then mx = mx - 0.01 end
+    if isFront and isBoss and self.position.x > 300 and mx < 2.7 then mx = mx + 0.01 end
 
     if nextCarriage ~= nil and not nextCarriageDestroyed then
         mx = -nextCarriage.movement.x;
@@ -258,7 +258,7 @@ function OnTick()
     -- self.movement.x = -mx
     -- self.movement.y = targetY - self.position.y
     self.movement = {x=-mx, y=targetY - self.position.y, z=0}
-    if (self.position.x < -150-100 and not isFront) or self.hitPoints <= 0 then
+    if (self.position.x < -150-100 and not isBoss) or self.hitPoints <= 0 then
         if self.position.x >= 540+100 and (not spawnedNextCarriage) and not isFront then
             SpawnNextCart(self.worldPosition.x + 260);
         end
@@ -295,8 +295,8 @@ end
 
 function SpawnNextCart(xPosition)
     local entity = Globals.trainEntities[Globals.trainCounter + 1];
-    if entity == "boss_car_front" then
-        xPosition = xPosition + 20;
+    if entity == Globals.trainEntities[#Globals.trainEntities] then
+        xPosition = xPosition + 20
     end
 
     nextCarriageID = SpawnEntityLocal(entity, {x=xPosition+100, y=-480}, nil);
@@ -356,7 +356,7 @@ function CreateBouncyWheelBehaviour(_x, _y, _mx, _my)
     args.AddFieldFloat("mx", _mx)
     args.AddFieldFloat("my", _my)
 
-    return SpawnEntityWorld("bouncyWheel", {x=_x, y=_y}, args)
+    return SpawnEntityWorld(wheelEntity, {x=_x, y=_y}, args)
 end
 
 function CreateHomingMissile(x, y, angle)
@@ -365,6 +365,6 @@ function CreateHomingMissile(x, y, angle)
     args.AddFieldInt("currentAngle", -angle)
     args.AddFieldInt("homingDelay", 30)
 
-    PlaySound(fireSFX)
+    if fireSFX ~= "" then PlaySound(fireSFX) end
     SpawnEntityWorld("homingMissile", {x=x, y=y}, args)
 end
