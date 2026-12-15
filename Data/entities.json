@@ -4152,6 +4152,49 @@
     }
   },
   {
+    "name": "enemy_wallturret",
+    "sprite": "Sprites/Enemies/gunmount",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_wallturret",
+      "destroyedEntity": "enemy_wallturretdestroyed",
+      "destroyedOffX": 0,
+      "destroyedOffY": 0,
+      "shadowSprite": "Sprites/Enemies/gunmount shadow",
+      "shadowOffX": -14,
+      "shadowOffY": -18.5,
+      "shipShardsData": [10, -6, 0, -15, 5, 0, 0, 0, 0, 0, 0]
+    },
+    "turrets": [
+      {
+        "turretEntity": "turretGunMount",
+        "turretX": 0,
+        "turretY": 0
+      }
+    ],
+    "explosionEntity": "explosionSmall",
+    "explosionX": 0,
+    "explosionY": 0,
+    "isEnemy": true,
+    "maxHitPoints": 20,
+    "sortOrder": 401,
+    "highlightPoints": true,
+    "points": 100,
+    "primaryTargetValue": 1
+  },
+  {
+    "name": "enemy_wallturretdestroyed",
+    "sprite": "Sprites/Enemies/gunmount",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_wallturret",
+      "shadowSprite": "Sprites/Enemies/gunmount shadow",
+      "shadowOffX": -14,
+      "shadowOffY": -18.5
+    },
+    "sortOrder": 400
+  },
+  {
     "name": "enemy2_bomber",
     "sprite": "Sprites/Enemies/bomber",
     "behaviour": "Lua",
