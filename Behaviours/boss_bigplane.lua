@@ -13,16 +13,16 @@ local topThruster
 local previousSegment
 local field
 
-function CalculateMovement(targetX, targetY, pos)
-	if Globals.custom.GetFieldBool("moveplane") == true then targetX = targetX - 1 end
+function CalculateMovement(x, y, pos)
+	if Globals.custom.GetFieldBool("moveplane") == true then x = x - 1 end
 	local num
 	local num2
 	if IsOriginalVersion() then
-		num = targetX + math.cos(Round(Globals.custom.GetFieldInt("bigPlaneLifetime") * 1.4) % 360) * 100
-		num2 = targetY + math.cos(Globals.custom.GetFieldInt("bigPlaneLifetime") / 2 % 360) * 200
+		num = x + math.cos(Round(Globals.custom.GetFieldInt("bigPlaneLifetime") * 1.4) % 360) * 100
+		num2 = y + math.cos(Globals.custom.GetFieldInt("bigPlaneLifetime") / 2 % 360) * 200
 	else
-		num = targetX - 30 + math.cos(Round(Globals.custom.GetFieldInt("bigPlaneLifetime") * 0.9) % 360) * 100
-		num2 = targetY + math.cos(Globals.custom.GetFieldInt("bigPlaneLifetime") / 3 % 360) * 220
+		num = x - 30 + math.cos(Round(Globals.custom.GetFieldInt("bigPlaneLifetime") * 0.9) % 360) * 100
+		num2 = y + math.cos(Globals.custom.GetFieldInt("bigPlaneLifetime") / 3 % 360) * 220
 	return { x = num - pos.x, y = num2 - pos.y, z = 0 } end
 end
 
@@ -139,24 +139,23 @@ function CheckSpawnNextSegment()
 end
 
 function OnTick()
-	if previousSegment ~= nil and not previousSegment.IsEntityAlive then previousSegment = nil end
-    self.movement = { x = 0, y = 0, z = 0 }
+	if previousSegment ~= nil then previousSegment = nil end
 	if topThrusterEntityID ~= -1 then
-		if topThruster == nil then topThruster = GetEntity(topThrusterEntityID) elseif not topThruster.IsEntityAlive then
+		if topThruster == nil then topThruster = GetEntity(topThrusterEntityID) else
             topThrusterEntityID = -1
 			topArmAnimator.Initialise("Sprites/Boss 2/arm 1 broken")
 			topArmAnimator.ApplyLayerMaterial(self.layer)
         end
 	end
 	if Globals.custom.GetFieldBool("firstPlane") == false then
-		Globals.custom.SetFieldBool("firstPlane", Globals.custom.GetFieldBool("firstPlane", true))
+		Globals.custom.SetFieldBool("firstPlane", true)
 		Globals.custom.SetFieldInt("bigPlaneLifetime", Globals.custom.GetFieldInt("bigPlaneLifetime", 0) + 1)
 		fireDelayCounter = fireDelayCounter - 1
-		Globals.custom.SetFieldBool("moveplane", Globals.custom.GetFieldBool("moveplane", targetX > 540))
+		Globals.custom.SetFieldBool("moveplane", targetX > 540)
 		CheckSpawnNextSegment()
 		local num = 200
 		if Globals.difficulty == GameDifficulty.Nasty then num = 150 end
-		if var3 == 2 or var3 == 4 and Globals.custom.GetFieldInt("bigPlaneLifetime") % num == 0 and Globals.custom.GetFieldBool("moveplane") == false then
+		if (var3 == 2 or var3 == 4) and Globals.custom.GetFieldInt("bigPlaneLifetime") % num == 0 and Globals.custom.GetFieldBool("moveplane") == false then
             local missileArgs1 = NewJSONObject()
             local missileArgs2 = NewJSONObject()
             local missileArgs3 = NewJSONObject()
@@ -179,6 +178,7 @@ function OnTick()
 				SpawnEntityWorld("homingMissile", { x = self.worldPosition.x - 46, y = self.worldPosition.y + 44 }, missileArgs3)
 				SpawnEntityWorld("homingMissile", { x = self.worldPosition.x - 46, y = self.worldPosition.y - 61 }, missileArgs4)
             end
+			PlaySound("s_woosh")
 		end
 	end
 	self.movement = CalculateMovement(targetX, targetY, self.position)
@@ -191,11 +191,11 @@ function OnTick()
 end
 
 function OnRender()
-	Globals.custom.SetFieldBool("firstPlane", Globals.custom.GetFieldBool("firstPlane", false))
+	Globals.custom.SetFieldBool("firstPlane", false)
 end
 
 function OnDeinitialise()
-	if previousSegment ~= nil and not previousSegment.IsEntityAlive then previousSegment.Kill() end
+	if previousSegment ~= nil then previousSegment.Kill() end
 end
 
 function HasCollision()
@@ -216,7 +216,7 @@ function OnKill()
 	if var3 == 4 then
 		SpawnEntityWorld("explosionBig", { x = self.worldPosition.x, y = self.worldPosition.y + 150 })
 		SpawnEntityWorld("explosionBig", { x = self.worldPosition.x, y = self.worldPosition.y - 150 })
-		Globals.custom.SetFieldBool("killThrusters", Globals.custom.GetFieldBool("killThrusters", true))
+		Globals.custom.SetFieldBool("killThrusters", true)
     elseif var3 == 1 then
 		SpawnEntityWorld("explosionBig", { x = self.worldPosition.x - 50, y = self.worldPosition.y + 150 })
 		SpawnEntityWorld("explosionBig", { x = self.worldPosition.x + 50, y = self.worldPosition.y + 150 })
