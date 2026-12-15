@@ -4478,6 +4478,46 @@
   },
 
 
+  // ######################## ││   S C E N E R Y   ││ ######################## //
+
+  {
+    "name": "scenery_backgreenbigun",
+    "sprite": "Misc/little green big un",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "scenery_backbigun",
+      "positionX": -40,
+      "speedRange": [0.25, 0.35],
+      "smokeTrailCounter": 16,
+      "smokeTrailEntity": "smokeRing4",
+      "smokeTrailSpeed": 0.4,
+      "smokeTrailLayer": 7,
+      "smokeTrailPosX": -15,
+      "smokeTrailPosY": 0
+    },
+    "defaultLayer": 5,
+    "sortOrder": 55
+  },
+  {
+    "name": "scenery_backredbigun",
+    "sprite": "Misc/little red big un",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "scenery_backbigun",
+      "positionX": -40,
+      "speedRange": [0.45, 0.55],
+      "smokeTrailCounter": 16,
+      "smokeTrailEntity": "smokeRing3",
+      "smokeTrailSpeed": 0.8,
+      "smokeTrailLayer": 6,
+      "smokeTrailPosX": -25,
+      "smokeTrailPosY": 0
+    },
+    "defaultLayer": 6,
+    "sortOrder": 55
+  },
+
+
   // ########################### ││   M I S C   ││ ########################### //
 
   {
