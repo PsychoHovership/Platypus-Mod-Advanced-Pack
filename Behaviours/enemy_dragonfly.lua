@@ -4,8 +4,18 @@ local smokeTrailPosX
 local smokeTrailPosY
 local acceleration
 local starType
+local fruitSets = {}
+local fruitOffX
+local fruitOffY
 
 function OnInitialise()
+    if self.customBehaviourData.HasField("fruitSets") then
+        local f = self.customBehaviourData.GetFieldIntArray("fruitSets")
+        for i = 1, #f do fruitSets[i] = f[i] or 0 end
+    else fruitSets = nil end
+	fruitOffX = self.customBehaviourData.GetFieldFloat("fruitOffX", 0)
+	fruitOffY = self.customBehaviourData.GetFieldFloat("fruitOffY", 0)
+
     smokeTrailEntity = self.customBehaviourData.GetFieldString("smokeTrailEntity", "")
     smokeTrailPosX = self.customBehaviourData.GetFieldFloat("smokeTrailPosX", 0)
     smokeTrailPosY = self.customBehaviourData.GetFieldFloat("smokeTrailPosY", 0)
@@ -29,6 +39,9 @@ function OnTick()
 end
 
 function OnKill()
+    if fruitSets ~= nil then
+        for i = 1, #fruitSets do MakeBonuses(self.worldPosition.x + fruitOffX, self.worldPosition.y + fruitOffY, fruitSets[i]) end
+    end
     if self.customBehaviourData.HasField("shipShardsData") then
         local s = self.customBehaviourData.GetFieldFloatArray("shipShardsData")
         self.SpawnShipShards(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11])
