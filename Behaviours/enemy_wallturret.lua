@@ -28,11 +28,11 @@ function OnInitialise()
     destroyedOffX = self.customBehaviourData.GetFieldFloat("destroyedOffX", 0)
     destroyedOffY = self.customBehaviourData.GetFieldFloat("destroyedOffY", 0)
 
-    shadowSprite = self.customBehaviourData.GetFieldString("shadowSprite", "Sprites/Enemies/gunmount shadow")
+    shadowSprite = self.customBehaviourData.GetFieldString("shadowSprite", "")
     shadowOffX = self.customBehaviourData.GetFieldFloat("shadowOffX", 0)
     shadowOffY = self.customBehaviourData.GetFieldFloat("shadowOffY", 0)
     if shadowSprite ~= "" then
-	    shadowAnimator = self.SpawnAttachedSpriteAnimator("Sprites/Enemies/gunmount shadow", self.data.sortOrder - 1, true)
+	    shadowAnimator = self.SpawnAttachedSpriteAnimator(shadowSprite, self.data.sortOrder - 1, true)
         shadowAnimator.position = { x = shadowOffX, y = shadowOffY }
     end
 end
