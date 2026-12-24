@@ -79,7 +79,7 @@ function OnRender()
 end
 
 function CanFire()
-    return self.parent.CanFire()
+    return self.parent.CanFire() and fireTimer == 0
 end
 
 function HasCollision()
