@@ -4195,6 +4195,83 @@
     "sortOrder": 400
   },
   {
+    "name": "command_tankbuilding",
+    "sprite": "empty",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "command_tankbuilding"
+    }
+  },
+  {
+    "name": "enemy_tank",
+    "sprite": "Sprites/Enemies/tank",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_tankbuilding",
+      "buildingType": 0,
+      "destroyedEntity": "enemy_tankblock",
+      "destroyedOffX": 0,
+      "destroyedOffY": 0,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [4, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
+    },
+    "mainDebrisEntity": "debris_orange_1",
+    "secondaryDebrisEntity": "debris_orange_2",
+    "isEnemy": true,
+    "isBuilding": true,
+    "shieldPenetrating": true,
+    "sortOrder": 403,
+    "maxHitPoints": 150,
+    "highlightPoints": true,
+    "points": 500,
+    "primaryTargetValue": 3
+  },
+  {
+    "name": "enemy_tankblock",
+    "sprite": "Sprites/Enemies/tank",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_tankbuilding",
+      "isBuildingBlock": true
+    },
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "sortOrder": 402
+  },
+  {
+    "name": "enemy_building",
+    "sprite": "Sprites/Enemies/building",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_tankbuilding",
+      "buildingType": 1,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
+    },
+    "mainDebrisEntity": "debris_tan_1",
+    "secondaryDebrisEntity": "debris_tan_2",
+    "isEnemy": true,
+    "isBuilding": true,
+    "shieldPenetrating": true,
+    "sortOrder": 403,
+    "maxHitPoints": 250,
+    "highlightPoints": true,
+    "points": 1000,
+    "primaryTargetValue": 5
+  },
+  {
+    "name": "enemy_buildingblock",
+    "sprite": "Sprites/Enemies/buildingblock",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "enemy_tankbuilding",
+      "isBuildingBlock": true
+    },
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "sortOrder": 402
+  },
+  {
     "name": "enemy2_bomber",
     "sprite": "Sprites/Enemies/bomber",
     "behaviour": "Lua",
@@ -4521,11 +4598,11 @@
   // ########################### ││   M I S C   ││ ########################### //
 
   {
-    "name": "playsound",
-    "sprite": "",
+    "name": "command_playsound",
+    "sprite": "empty",
     "behaviour": "Lua",
     "customBehaviourData": {
-      "luaScript": "misc_playsound"
+      "luaScript": "command_playsound"
     }
   }
   
