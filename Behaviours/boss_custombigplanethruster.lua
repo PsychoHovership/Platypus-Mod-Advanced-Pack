@@ -69,7 +69,7 @@ function OnKill()
 end
 
 function CanFire()
-    return firstShotDelay == 0
+    return firstShotDelay == 0 and self.worldPosition.x < AdjustXToWideScreen(700)
 end
 
 function HasCollision()
