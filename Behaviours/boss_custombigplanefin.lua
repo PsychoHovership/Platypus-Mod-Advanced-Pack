@@ -12,7 +12,7 @@ function IsKilledManually()
 end
 
 function HasCollision()
-    return self.hitPoints > 0
+    return self.hitPoints > 0 and self.parent.hitPoints > 0
 end
 
 function ShouldKillPlayerOnTouch()
