@@ -1,0 +1,29 @@
+metadata();
+
+// NOTE: THE SIZE OF ALL ARRAYS MUST BE EQUAL TO EACH OTHER TO PREVENT UNWANTED BEHAVIORS!
+//
+// "segments" specifies the segment entities to be spawned in a particular order, with the first index being the first segment to be fought, and so on...
+// 
+// "wingEntities" defines the wing entities to be spawned in accordance with the "wingIndex".
+// -  When spawning fin entities, there should be two entity definitions for top and bottom variations in "entities.json".
+// -  Make sure the names of the top and bottom fins in "entities.json" end with suffixes "top" and "bottom" respectively.
+// -  If "bossc_bigplanefin" for example is defined here, then there should be "bossc_bigplanefintop" and "bossc_bigplanefinbottom" in "entities.json".
+// 
+// "wingIndex" dictates the type of wing to be spawned per corresponding segment entity. 
+// -  Below are the values for "wingIndex":
+//      0 = none
+//      1 = fin
+//      2 = thruster
+//
+// "wingOffX" and "wingOffY" are self-explanatory. They set the given wing entity's offset per segment.
+//
+// "wingSpacing" controls the distance between the two wings per segment.
+
+wait(   0); spawnEntity("entity": "bossc_bigplane", "x": 1750, "y": 300, "targetX": 540,
+    "segments":     ["bossc_bigplanebody", "bossc_bigplanebody", "bossc_bigplanebody", "bossc_bigplanebody", "bossc_bigplanebody"],
+    "wingEntities": ["bossc_bigplanefin", "", "", "bossc_bigplanethruster", ""],
+    "wingIndex":    [   1, 0, 0,   2, 0 ],
+    "wingOffX":     [ -26, 0, 0, -49, 0 ],
+    "wingOffY":     [ 0.5, 0, 0,   0, 0 ],
+    "wingSpacing":  [ 411, 0, 0, 500, 0 ]
+);

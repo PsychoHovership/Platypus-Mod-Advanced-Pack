@@ -8,8 +8,7 @@
 
   // ########################### ││   B O S S E S  ││ ########################### //
 
-  // TO-DO: Update classic version of car
-
+  // TO-DO: Update classic version of car; create Lua bouncy wheel
   {
     "name": "bossc_car_transport",
     "sprite": "empty",
@@ -133,8 +132,193 @@
     "highlightPoints": true,
     "primaryTargetValue": 1
   },
-
-  // TO-DO: Lua Bouncy Wheel
+  // TO-DO: Add the missing turrets and missile launchers
+  {
+    "name": "bossc_bigplane",
+    "sprite": "Sprites/Boss 2/head",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_custombigplanehead",
+      "fruitSets": [12],
+      "firstShotDelay": 120,
+      "segmentOffX": -218.5,
+      "segmentOffY": 0,
+      "frayedSprite": "Sprites/Boss 2/frayed body 2",
+      "frayedOffX": -170.5,
+      "frayedOffY": 0,
+      "engineEntities": "bossc_bigplaneengine",
+      "engineSpriteTop": "Sprites/Boss 2/top engine",
+      "engineSpriteBottom": "Sprites/Boss 2/top engine",
+      "engineOffX": -182.5,
+      "engineOffY": 0,
+      "engineSpacing": 120,
+      "finEntities": "bossc_bigplanefin",
+      "finOffX": -75.5,
+      "finOffY": 0,
+      "finSpacing": 331,
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
+    },
+    "turrets": [
+      {
+        "turretEntity": "bigPlaneHeadSquidGun",
+        "turretX": -125.2,
+        "turretY": 36
+      },
+      {
+        "turretEntity": "bigPlaneHeadSquidGun",
+        "turretX": -125.2,
+        "turretY": -52.8
+      }
+    ],
+    "mainDebrisEntity": "debris_black_1",
+    "secondaryDebrisEntity": "debris_black_2",
+    "sortOrder": 1114,
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "maxHitPoints": 4000,
+    "speed": 2,
+    "points": 2500,
+    "highlightPoints": true,
+    "primaryTargetValue": 50
+  },
+  {
+    "name": "bossc_bigplanebody",
+    "sprite": "Sprites/Boss 2/2 boss body",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_custombigplanebody",
+      "firstShotDelay": 120,
+      "segmentOffX": -174,
+      "segmentOffY": 0,
+      "frayedSprite": "Sprites/Boss 2/frayed body",
+      "frayedOffX": -126,
+      "frayedOffY": -2,
+      "engineEntities": "bossc_bigplaneengine",
+      "engineSpriteTop": "Sprites/Boss 2/top engine",
+      "engineSpriteBottom": "Sprites/Boss 2/top engine",
+      "engineOffX": -138,
+      "engineOffY": 0,
+      "engineSpacing": 132,
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [40, -24, 16, -44, 10, 0, 40, 2, 6, 2, 6]
+    },
+    "turrets": [
+      {
+        "turretEntity": "legacyTurret",
+        "turretX": 0,
+        "turretY": -90
+      },
+      {
+        "turretEntity": "legacyTurret",
+        "turretX": 0,
+        "turretY": 10
+      },
+      {
+        "turretEntity": "legacyTurret",
+        "turretX": 0,
+        "turretY": 105
+      }
+    ],
+    "mainDebrisEntity": "debris_black_1",
+    "secondaryDebrisEntity": "debris_black_2",
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "sortOrder": 1115,
+    "maxHitPoints": 2000,
+    "highlightPoints": true,
+    "points": 1000
+  },
+  {
+    "name": "bossc_bigplanethruster",
+    "sprite": "Sprites/Boss 2/thruster",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_custombigplanethruster",
+      "firstShotDelay": 120,
+      "segmentThreshold": 2,
+      "topArmSprite": "Sprites/Boss 2/arm 1",
+      "topArmOffX": -40,
+      "topArmOffY": 184,
+      "bottomArmSprite": "Sprites/Boss 2/arm 2",
+      "bottomArmOffX": -40,
+      "bottomArmOffY": -188,
+      "engineEntity": "bossc_bigplaneengine",
+      "engineSpriteTop": "Sprites/Boss 2/top engine",
+      "engineSpriteBottom": "Sprites/Boss 2/top engine",
+      "engineOffX": -137,
+      "engineOffY": 0,
+      "shipShardsData": [160, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [20, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
+    },
+    "turrets": [
+      {
+        "turretEntity": "bigPlaneThrusterSquidGun",
+        "turretX": -8,
+        "turretY": 5
+      }
+    ],
+    "mainDebrisEntity": "debris_black_1",
+    "secondaryDebrisEntity": "debris_black_2",
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "sortOrder": 1116,
+    "maxHitPoints": 400,
+    "highlightPoints": false,
+    "points": 1000
+  },
+  {
+    "name": "bossc_bigplaneengine",
+    "sprite": "empty",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_custombigplaneengine",
+      "smokeTrailEntity": "smokeRing1",
+      "smokeTrailPosX": -50,
+      "smokeTrailPosY": 2,
+      "shipShardsData": [80, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6],
+      "shipDebrisData": [8, -14, 8, -22, 5, 0, 40, 2, 6, 2, 6]
+    },
+    "explosionEntity": "explosionBig",
+    "explosionX": 0,
+    "explosionY": 0,
+    "mainDebrisEntity": "debris_black_1",
+    "secondaryDebrisEntity": "debris_black_2",
+    "isEnemy": true,
+    "shieldPenetrating": true,
+    "sortOrder": 1112,
+    "maxHitPoints": 400,
+    "highlightPoints": false,
+    "points": 500
+  },
+  {
+    "name": "bossc_bigplanefintop",
+    "sprite": "Sprites/Boss 2/top fin",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_custombigplanefin"
+    },
+    "isEnemy": false,
+    "shieldPenetrating": true,
+    "sortOrder": -1,
+    "maxHitPoints": 400,
+    "highlightPoints": false,
+    "points": 500
+  },
+  {
+    "name": "bossc_bigplanefinbottom",
+    "sprite": "Sprites/Boss 2/bottom fin",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "boss_custombigplanefin"
+    },
+    "isEnemy": false,
+    "shieldPenetrating": true,
+    "sortOrder": -1,
+    "maxHitPoints": 400,
+    "highlightPoints": false,
+    "points": 500
+  },
   {
     "name": "bossc_sub",
     "sprite": "Sprites/Boss 3/sub",
