@@ -89,10 +89,16 @@ function OnInitialise()
         planeArgs.AddFieldFloatArray("wingOffX", wingOffX)
         planeArgs.AddFieldFloatArray("wingOffY", wingOffY)
         planeArgs.AddFieldFloatArray("wingSpacing", wingSpacing)
-        local backID = SpawnEntityChild(segmentEntity[#segmentEntity - planeCounter], self, { x = segmentOffX, y = segmentOffY }, planeArgs)
+        local backID = SpawnEntityChild(segmentEntity[#segmentEntity - planeCounter], self, { x = segmentOffX / 2, y = segmentOffY / 2 }, planeArgs)
         local backSegment = GetEntity(backID)
 
-        if backSegment ~= nil then frayedSprite = backSegment.customBehaviourData.GetFieldString("frayedSprite", "") end
+        if backSegment ~= nil then
+            frayedSprite = backSegment.customBehaviourData.GetFieldString("frayedSprite", "")
+            local backOffX = backSegment.customBehaviourData.GetFieldFloat("segmentOffX", 0)
+            local backOffY = backSegment.customBehaviourData.GetFieldFloat("segmentOffY", 0)
+            backSegment.lastPosition = { x = (segmentOffX / 2) + (backOffX / 2), y = (segmentOffY / 2) + (backOffY / 2)}
+            backSegment.nextPosition = { x = (segmentOffX / 2) + (backOffX / 2), y = (segmentOffY / 2) + (backOffY / 2)}
+        end
         frayedOffX = self.customBehaviourData.GetFieldFloat("frayedOffX", 0)
         frayedOffY = self.customBehaviourData.GetFieldFloat("frayedOffY", 0)
         if frayedSprite ~= "" then
@@ -131,7 +137,7 @@ function OnInitialise()
             end
             if topArmSprite ~= "" then
                 topArmAnimator = self.SpawnAttachedSpriteAnimator(topArmSprite, -1)
-                topArmAnimator.position = { x = topArmOffX, y = topArmOffY }
+                topArmAnimator.position = { x = wingOffX[spawnIndex] + topArmOffX, y = (wingOffY[spawnIndex] + (wingSpacing[spawnIndex] / 2)) + topArmOffY }
             end
 
             local bottomThrusterArgs = NewJSONObject()
@@ -147,7 +153,7 @@ function OnInitialise()
             end
             if bottomArmSprite ~= "" then
                 bottomArmAnimator = self.SpawnAttachedSpriteAnimator(bottomArmSprite, -1)
-                bottomArmAnimator.position = { x = bottomArmOffX, y = bottomArmOffY }
+                bottomArmAnimator.position = { x = wingOffX[spawnIndex] + bottomArmOffX, y = (wingOffY[spawnIndex] - (wingSpacing[spawnIndex] / 2)) + bottomArmOffY }
             end
         end
     end

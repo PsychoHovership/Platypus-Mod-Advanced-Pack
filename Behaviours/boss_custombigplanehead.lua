@@ -137,8 +137,8 @@ function OnTick()
         if firstShotDelay > 0 then firstShotDelay = firstShotDelay - 1 end
     end
 
-    mx = math.cos(self.lifetime * (0.010 * math.abs(self.data.speed))) * math.abs(self.data.speed)
-    my = math.cos(self.lifetime * (0.005 * math.abs(self.data.speed))) * math.abs(self.data.speed)
+    mx = math.cos(self.lifetime * (0.010 * math.abs(self.data.speed))) * self.data.speed
+    my = math.cos(self.lifetime * (0.005 * math.abs(self.data.speed))) * self.data.speed
     targetX = self.commandArgs.GetFieldInt("targetX", 540) + -Globals.custom.GetFieldInt("planeXThreshold"..planeID.."")
     if targetX < currentX then
         currentX = currentX - 1
