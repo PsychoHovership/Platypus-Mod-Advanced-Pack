@@ -40,6 +40,10 @@ function OnInitialise()
     engineArgs.AddFieldInt("planeID", planeID)
     engineArgs.AddFieldString("engineSprite", isTop and engineSpriteTop or engineSpriteBottom)
     SpawnEntityChild(engineEntity, self, { x = engineOffX, y = engineOffY }, engineArgs)
+
+    local destroyedTopEngine = self.SpawnAttachedSpriteAnimator(isTop and engineSpriteTop or engineSpriteBottom, -1)
+    destroyedTopEngine.position = { x = engineOffX, y = engineOffY }
+    destroyedTopEngine.GoTo(destroyedTopEngine.totalFrames - 1)
 end
 
 function OnTick()
