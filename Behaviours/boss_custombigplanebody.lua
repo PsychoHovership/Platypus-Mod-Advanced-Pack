@@ -18,6 +18,9 @@ local frayedAnimator
 local frayedOffX
 local frayedOffY
 
+local topThrusterID
+local topThrusterEntity
+
 local topArmSprite
 local topArmAnimator
 local topArmOffX
@@ -128,8 +131,8 @@ function OnInitialise()
             topThrusterArgs.AddFieldInt("planeID", planeID)
             topThrusterArgs.AddFieldInt("planeCounter", planeCounter)
             topThrusterArgs.AddFieldBool("isTop", true)
-            local topThrusterID = SpawnEntityChild(wingEntities[spawnIndex], self, { x = wingOffX[spawnIndex], y = wingOffY[spawnIndex] + wingSpacing[spawnIndex] / 2 }, topThrusterArgs)
-            local topThrusterEntity = GetEntity(topThrusterID)
+            topThrusterID = SpawnEntityChild(wingEntities[spawnIndex], self, { x = wingOffX[spawnIndex], y = wingOffY[spawnIndex] + wingSpacing[spawnIndex] / 2 }, topThrusterArgs)
+            topThrusterEntity = GetEntity(topThrusterID)
             if topThrusterEntity ~= nil then
                 topArmSprite = topThrusterEntity.customBehaviourData.GetFieldString("topArmSprite", "")
                 topArmOffX = topThrusterEntity.customBehaviourData.GetFieldFloat("topArmOffX", 0)
@@ -176,6 +179,10 @@ end
 function OnTick()
     if Globals.custom.GetFieldInt("planeSegments"..planeID.."") <= planeCounter then
         if firstShotDelay > 0 then firstShotDelay = firstShotDelay - 1 end
+    end
+
+    if topThrusterEntity ~= nil and not IsOriginalVersion() then
+        if not topThrusterEntity.isEntityAlive then topArmAnimator.Initialise(""..topArmSprite.." broken") end
     end
 
     local lastFrame = self.animator.currentFrame
