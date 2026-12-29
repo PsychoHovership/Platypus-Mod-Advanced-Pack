@@ -116,6 +116,13 @@ function OnInitialise()
         engineOffY = self.customBehaviourData.GetFieldFloat("engineOffY", 0)
         engineSpacing = self.customBehaviourData.GetFieldFloat("engineSpacing", 0)
         if engineEntities ~= "" then
+            local destroyedTopEngine = self.SpawnAttachedSpriteAnimator(engineSpriteTop, -1)
+            destroyedTopEngine.position = { x = engineOffX, y = engineOffY + engineSpacing / 2 }
+            destroyedTopEngine.GoTo(destroyedTopEngine.totalFrames - 1)
+            local destroyedBottomEngine = self.SpawnAttachedSpriteAnimator(engineSpriteBottom, -1)
+            destroyedBottomEngine.position = { x = engineOffX, y = engineOffY - engineSpacing / 2 }
+            destroyedBottomEngine.GoTo(destroyedBottomEngine.totalFrames - 1)
+
             CreateEngine(engineSpriteTop, engineSpacing / 2)
             CreateEngine(engineSpriteBottom, -engineSpacing / 2)
         end
@@ -163,13 +170,6 @@ function OnInitialise()
 end
 
 function CreateEngine(sprite, space)
-    local destroyedTopEngine = self.SpawnAttachedSpriteAnimator(sprite, -1)
-    destroyedTopEngine.position = { x = engineOffX, y = engineOffY + space }
-    destroyedTopEngine.GoTo(destroyedTopEngine.totalFrames - 1)
-    local destroyedBottomEngine = self.SpawnAttachedSpriteAnimator(sprite, -1)
-    destroyedBottomEngine.position = { x = engineOffX, y = engineOffY + space }
-    destroyedBottomEngine.GoTo(destroyedBottomEngine.totalFrames - 1)
-
     local engineArgs = NewJSONObject()
     engineArgs.AddFieldInt("planeID", planeID)
     engineArgs.AddFieldString("engineSprite", sprite)
