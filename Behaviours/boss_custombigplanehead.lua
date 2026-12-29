@@ -2,6 +2,8 @@ local mx = 0
 local my = 0
 local tx = 0
 local width
+local cosineX
+local cosineY
 
 local planeID
 local planeCounter = 0
@@ -82,6 +84,9 @@ function OnInitialise()
 
     Globals.custom.SetFieldInt("planeSegments"..planeID.."", #segmentEntity)
 
+    cosineX = self.customBehaviourData.GetFieldFloat("cosineX", 0.01)
+    cosineY = self.customBehaviourData.GetFieldFloat("cosineY", -0.005)
+
     segmentOffX = self.customBehaviourData.GetFieldFloat("segmentOffX", 0)
     segmentOffY = self.customBehaviourData.GetFieldFloat("segmentOffY", 0)
 
@@ -114,6 +119,13 @@ function OnInitialise()
         engineOffY = self.customBehaviourData.GetFieldFloat("engineOffY", 0)
         engineSpacing = self.customBehaviourData.GetFieldFloat("engineSpacing", 0)
         if engineEntities ~= "" then
+            local destroyedTopEngine = self.SpawnAttachedSpriteAnimator(engineSpriteTop, -1)
+            destroyedTopEngine.position = { x = engineOffX, y = engineOffY + engineSpacing / 2 }
+            destroyedTopEngine.GoTo(destroyedTopEngine.totalFrames - 1)
+            local destroyedBottomEngine = self.SpawnAttachedSpriteAnimator(engineSpriteBottom, -1)
+            destroyedBottomEngine.position = { x = engineOffX, y = engineOffY - engineSpacing / 2 }
+            destroyedBottomEngine.GoTo(destroyedBottomEngine.totalFrames - 1)
+
             CreateEngine(engineSpriteTop, engineSpacing / 2)
             CreateEngine(engineSpriteBottom, -engineSpacing / 2)
         end
@@ -132,13 +144,20 @@ function OnInitialise()
     Globals.custom.SetFieldInt("planeXThreshold"..planeID.."", segmentOffX + (width * (#segmentEntity - 1)))
 end
 
+function CreateEngine(sprite, space)
+    local engineArgs = NewJSONObject()
+    engineArgs.AddFieldInt("planeID", planeID)
+    engineArgs.AddFieldString("engineSprite", sprite)
+    SpawnEntityChild(engineEntities, self, { x = engineOffX, y = engineOffY + space }, engineArgs)
+end
+
 function OnTick()
     if Globals.custom.GetFieldInt("planeSegments"..planeID.."") <= 0 then
         if firstShotDelay > 0 then firstShotDelay = firstShotDelay - 1 end
     end
 
-    mx = math.cos(self.lifetime * (0.010 * math.abs(self.data.speed))) * self.data.speed
-    my = -math.cos(self.lifetime * (0.005 * math.abs(self.data.speed))) * self.data.speed
+    mx = math.cos(self.lifetime * (cosineX * math.abs(self.data.speed))) * self.data.speed
+    my = math.cos(self.lifetime * (cosineY * math.abs(self.data.speed))) * self.data.speed
     targetX = self.commandArgs.GetFieldInt("targetX", 540) + -Globals.custom.GetFieldInt("planeXThreshold"..planeID.."")
     if targetX < currentX then
         currentX = currentX - 1
@@ -165,20 +184,6 @@ function OnTick()
         end
 	end
 	if self.hitPoints <= -200 then self.Kill() end
-end
-
-function CreateEngine(sprite, space)
-    local destroyedTopEngine = self.SpawnAttachedSpriteAnimator(sprite, -1)
-    destroyedTopEngine.position = { x = engineOffX, y = engineOffY + space }
-    destroyedTopEngine.GoTo(destroyedTopEngine.totalFrames - 1)
-    local destroyedBottomEngine = self.SpawnAttachedSpriteAnimator(sprite, -1)
-    destroyedBottomEngine.position = { x = engineOffX, y = engineOffY + space }
-    destroyedBottomEngine.GoTo(destroyedBottomEngine.totalFrames - 1)
-
-    local engineArgs = NewJSONObject()
-    engineArgs.AddFieldInt("planeID", planeID)
-    engineArgs.AddFieldString("engineSprite", sprite)
-    SpawnEntityChild(engineEntities, self, { x = engineOffX, y = engineOffY + space }, engineArgs)
 end
 
 function OnKill()

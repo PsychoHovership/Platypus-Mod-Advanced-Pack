@@ -2,7 +2,7 @@
 function OnTick()
     if self.hitPoints > 0 then
         local lastFrame = self.animator.currentFrame
-        self.animator.GoTo(self.GetDamageFrame(self.data.maxHitPoints, self.hitPoints, self.animator.totalFrames - 1))
+        self.animator.GoTo(self.GetDamageFrame(self.data.maxHitPoints, self.hitPoints, self.animator.totalFrames))
         self.HandleDamageEffects(self.animator.currentFrame, lastFrame)
     else self.animator.GoTo(self.animator.totalFrames - 1) end
 end
