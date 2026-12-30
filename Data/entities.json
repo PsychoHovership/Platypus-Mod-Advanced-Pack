@@ -140,6 +140,8 @@
     "customBehaviourData": {
       "luaScript": "boss_custombigplanehead",
       "fruitSets": [12],
+      "fruitOffX": -50,
+      "fruitOffY": -100,
       "firstShotDelay": 120,
       "cosineX": 0.01,
       "cosineY": -0.005,
@@ -1254,6 +1256,8 @@
     "customBehaviourData": {
       "luaScript": "boss_custombigplanehead",
       "fruitSets": [12],
+      "fruitOffX": -50,
+      "fruitOffY": -100,
       "firstShotDelay": 120,
       "cosineX": 0.01,
       "cosineY": -0.006,
