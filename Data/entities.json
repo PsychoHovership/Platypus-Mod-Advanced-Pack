@@ -5750,6 +5750,13 @@
     "customBehaviourData": {
       "luaScript": "command_playsound"
     }
+  },
+  {
+    "name": "command_eruption",
+    "sprite": "empty",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "command_eruption"
+    }
   }
-  
 ]
