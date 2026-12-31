@@ -631,6 +631,7 @@
         "bulletSpreadAngle": 90,
         "bulletEntity": "enemyshot_car_cannon"
       },
+      "barrelSprite": "Sprites/Boss 1/big barrel",
       "missileOffX": 175,
       "missileOffY": -20,
       "missileSFX": "s_woosh",
@@ -1910,6 +1911,7 @@
         "bulletSpreadAngle": 90,
         "bulletEntity": "enemyshot_car_cannon"
       },
+      "barrelSprite": "Sprites/Boss 1/big barrel",
       "missileOffX": 210,
       "missileOffY": -20,
       "missileSFX": "s_woosh",

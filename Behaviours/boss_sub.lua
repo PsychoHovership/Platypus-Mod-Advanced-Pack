@@ -6,6 +6,7 @@ local recoil = 0
 local oktofire = false
 local deathFallbackTick = 0
 local wakeAnimator
+local barrelSprite
 local barrelAnimator
 local fireSFX
 local turretData
@@ -40,7 +41,8 @@ function OnInitialise()
     my = self.position.y
 	targetY = self.commandArgs.GetFieldFloat("targetY", self.position.y)
 	wakeAnimator = self.SpawnAttachedSpriteAnimator("Effects/Water/boat wake", 1)
-	barrelAnimator = self.SpawnAttachedSpriteAnimator("Sprites/Boss 1/big barrel", -1)
+	barrelSprite = self.customBehaviourData.GetFieldString("barrelSprite", "empty")
+	barrelAnimator = self.SpawnAttachedSpriteAnimator(barrelSprite, -1)
 	fireSFX = self.customBehaviourData.GetFieldString("fireSFX", "")
     turretData = NewTurretDataFromEntityData(self.data)
     bulletCount = turretData.bulletCount.Get()
