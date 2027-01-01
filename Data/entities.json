@@ -5759,5 +5759,22 @@
     "customBehaviourData": {
       "luaScript": "command_eruption"
     }
+  },
+  {
+    "name": "command_fallingcoins",
+    "sprite": "empty",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "command_fallingcoins"
+    }
+  },
+  {
+    "name": "debug_damagechecker",
+    "sprite": "empty",
+    "behaviour": "Lua",
+    "customBehaviourData": {
+      "luaScript": "_debug_dpschecker"
+    },
+    "isEnemy": true
   }
 ]
