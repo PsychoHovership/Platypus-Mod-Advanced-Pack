@@ -5597,6 +5597,7 @@
     "behaviour": "Lua",
     "customBehaviourData": {
       "luaScript":"gun_boat_missile",
+      "fireSFX": "s_woosh",
       "firePattern": {
         "veryEasy": [ 200 ],
         "easy": [ 200 ],
