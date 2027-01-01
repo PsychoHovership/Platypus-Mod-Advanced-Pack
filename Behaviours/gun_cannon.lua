@@ -1,7 +1,6 @@
-local barrelSprite
-local barrelAnimator
-local barrelOffset = -1
-local recoil
+local sprite
+local barrel
+local recoil = -1
 
 local turretData
 local bullets
@@ -18,11 +17,10 @@ local firePattern
 local fireSFX
 
 function OnInitialise()
-    barrelSprite = self.data.spriteName
-    barrelAnimator = self.SpawnAttachedSpriteAnimator(barrelSprite, -100, false)
-    barrelAnimator.position = { x = 0.5, y = 0 }
+    sprite = self.data.spriteName
+    barrel = self.SpawnAttachedSpriteAnimator(sprite, -100, false)
+    barrel.position = { x = 0.5, y = 0 }
     self.animator.Initialise("empty")
-    recoil = math.abs(self.customBehaviourData.GetFieldInt("recoil", 0))
 
     turretData = NewTurretDataFromEntityData(self.data)
     bullets = turretData.bulletCount.Get()
@@ -40,16 +38,16 @@ function OnInitialise()
 end
 
 function OnTick()
-    barrelAnimator.position = { x = 0.5, y = barrelOffset }
-    if barrelOffset < 0 then barrelOffset = barrelOffset + 1 end
+    barrel.position = { x = 0.5, y = recoil }
+    if recoil < 0 then recoil = recoil + 1 end
 
+    firePattern.Tick()
     if CanFire() then
-        firePattern.Tick()
         if firePattern.CanFire() then
             firePattern.MarkFired()
             if fireSFX ~= "" then PlaySound(fireSFX) end
-            barrelOffset = -recoil - 1
-            barrelAnimator.position = { x = 0.5, y = -recoil }
+            recoil = -29
+            barrel.position = { x = 0.5, y = -28 }
 
             for i = 0, bullets - 1 do
                 local t = (bullets > 1) and (i / (bullets - 1)) or 0.5
