@@ -12,10 +12,10 @@ local crateCollider = nil
 function OnInitialise()
     mx = self.commandArgs.GetFieldFloat("mx", 0.5)
     my = self.commandArgs.GetFieldFloat("my", 0)
+	bframe = self.commandArgs.GetFieldInt("bframe", 0)
     boxtype = self.commandArgs.GetFieldInt("boxtype", 0)
     invultime = self.commandArgs.GetFieldInt("invultime", 60)
 
-	bframe = boxtype - 1
     self.animator.GoTo(bframe)
 
     stringAnimator = self.SpawnAttachedSpriteAnimator("Misc/string", 1)
